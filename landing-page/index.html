@@ -1,0 +1,147 @@
+<!--
+  Copyright 2026 Google LLC
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      https://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Learn Antigravity for Researchers</title>
+  <link rel="icon" type="image/svg+xml" href="assets/antigravity-icon__full-color.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght,ROND@8..144,-10..0,25..150,400..700,0..100&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital@0;1&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <img class="gcloud-logo" src="assets/google-cloud-icon.png" alt="Google Cloud" width="30" height="30" />
+        <span class="header-divider" aria-hidden="true"></span>
+        <div class="header-titles">
+          <div class="header-title">Learn Antigravity for Researchers</div>
+          <div class="header-subtitle">Google Public Sector | Rapid Innovation Team</div>
+        </div>
+      </div>
+      <a class="button button-primary button-compact" href="https://github.com/GPS-Demos/antigravity-research-workshop" target="_blank" rel="noopener">Visit repo</a>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <img class="hero-icon" src="assets/antigravity-icon__full-color.svg" alt="" width="44" height="44" />
+      <h1>Welcome to Antigravity!</h1>
+    </section>
+
+    <div class="workspace-grid" id="workspace-grid">
+      <!-- LEFT COLUMN: SETUP -->
+      <section id="setup" class="col-setup">
+        <div class="col-head">
+          <h2>Setup</h2>
+          <button type="button" class="toggle-btn" id="hide-setup-btn" aria-expanded="true" aria-controls="setup">Hide setup</button>
+        </div>
+
+        <div class="panel">
+          <div class="step-row">
+            <span class="label">1. Sign in to Antigravity</span>
+            <p class="note">
+              Open <a href="https://antigravity.google/download" target="_blank" rel="noopener">Antigravity Desktop</a> and sign in with your Google account (or open <a href="https://shell.cloud.google.com" target="_blank" rel="noopener">Cloud Shell</a> and run <code>agy</code> to authenticate in your browser).
+            </p>
+          </div>
+
+          <div class="step-row">
+            <span class="label">2. Authenticate Google Cloud (for BigQuery &amp; Colab MCP)</span>
+            <div class="field-grid">
+              <div class="field">
+                <label class="sublabel" for="account-input">Google Account (email)</label>
+                <input id="account-input" type="email" placeholder="you@university.edu" autocomplete="off" spellcheck="false" />
+              </div>
+              <div class="field">
+                <label class="sublabel" for="project-input">GCP Project ID</label>
+                <input id="project-input" type="text" placeholder="my-research-sandbox" autocomplete="off" spellcheck="false" />
+              </div>
+            </div>
+            <div class="terminal">
+              <div class="terminal-bar">
+                <span>Run in terminal or Cloud Shell</span>
+                <button type="button" class="copy-btn" id="copy-auth-btn">Copy</button>
+              </div>
+              <pre><code id="auth-command"></code></pre>
+            </div>
+          </div>
+
+          <div class="step-row">
+            <span class="label">3. Install plugins &amp; start workspace</span>
+            <div class="terminal">
+              <div class="terminal-bar">
+                <span>Paste in Antigravity or terminal</span>
+                <button type="button" class="copy-btn" id="copy-setup-btn">Copy</button>
+              </div>
+              <pre><code id="setup-command">agy plugin install https://github.com/GPS-Demos/antigravity-research-workshop/tree/main/plugin/higher-ed-research &amp;&amp; agy plugin install https://github.com/google-deepmind/science-skills</code></pre>
+            </div>
+            <div class="terminal">
+              <div class="terminal-bar">
+                <span>Then paste in a new Antigravity conversation</span>
+                <button type="button" class="copy-btn" id="copy-start-btn">Copy</button>
+              </div>
+              <pre><code id="start-command">/start-workshop</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: LABS -->
+      <section id="labs" class="col-labs">
+        <div class="col-head">
+          <div class="labs-title-group">
+            <h2>Labs</h2>
+            <button type="button" class="toggle-btn hidden" id="show-setup-btn" aria-expanded="false" aria-controls="setup">+ Show setup</button>
+          </div>
+          <div class="chips" id="track-picker" role="group" aria-label="Track">
+            <button type="button" class="track-pill active" data-track="genomics">Genomics</button>
+            <button type="button" class="track-pill" data-track="social-science">Social Science</button>
+            <button type="button" class="track-pill" data-track="climate">Climate</button>
+            <button type="button" class="track-pill" data-track="public-health">Public Health</button>
+          </div>
+        </div>
+
+        <div class="panel labs-panel">
+          <p class="track-goal" id="active-track-question"></p>
+
+          <p id="alphagenome-callout" class="callout">
+            <strong>AlphaGenome key (Lab 03):</strong> Free academic key at
+            <a href="https://www.alphagenomedocs.com/" target="_blank" rel="noopener">alphagenomedocs.com</a>,
+            saved in Colab Secrets as <code>ALPHA_GENOME_API_KEY</code> (automatic sample fallback if skipped).
+          </p>
+
+          <div class="lab-tabs" id="lab-tabs" role="tablist" aria-label="Lab steps"></div>
+
+          <div id="active-lab-view"></div>
+
+          <div class="lab-nav">
+            <button type="button" class="nav-btn" id="prev-lab-btn">← Previous</button>
+            <span class="lab-progress" id="lab-progress"></span>
+            <button type="button" class="nav-btn" id="next-lab-btn">Next →</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

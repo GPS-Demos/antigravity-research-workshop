@@ -1,0 +1,17 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "higher-ed-research",
+  "displayName": "Higher-Ed Research Kit",
+  "version": "1.0.0",
+  "author": {
+    "name": "Google LLC"
+  },
+  "repository": "https://github.com/GPS-Demos/antigravity-research-workshop",
+  "description": "Hands-on research toolkit for higher education: connects BigQuery MCP and Google Colab MCP with reproducible analysis, cost guardrails, and methods documentation skills.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "/start-workshop",
+    "Explore the BigQuery public dataset for my track, check query cost with a dry run, and save a clean cohort query.",
+    "Send my BigQuery cohort to Google Colab, run summary statistics and a publication-ready chart, and draft a Methods summary."
+  ]
+}

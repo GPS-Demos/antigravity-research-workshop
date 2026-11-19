@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "higher-ed-research-bigquery": {
+      "serverUrl": "https://bigquery.googleapis.com/mcp",
+      "authProviderType": "google_credentials"
+    },
+    "higher-ed-research-colab": {
+      "serverUrl": "https://colaboratory.googleapis.com/mcp",
+      "authProviderType": "google_credentials"
+    }
+  }
+}
