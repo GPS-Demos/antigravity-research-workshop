@@ -40,18 +40,21 @@ Consult `./references/public_datasets_and_cost_rules.md` for dataset-specific go
 
 ## Phase 2: Reproducible Analysis & Visualization (Colab MCP)
 
-Follow `./references/colab_and_alphagenome_guide.md` to build and run `notebooks/<track>_analysis.ipynb`:
+> **MANDATORY CLOUD EXECUTION RULE:** You MUST execute the Python analysis on a remote Google Colab runtime via the **`colab` MCP server** (`list_runtimes` / `create_runtime` → `create_session` → `execute_code`). Do **NOT** run analysis via local `python3` or stop after writing an unexecuted `.ipynb` file. Report the Colab runtime ID and accelerator/type to confirm cloud execution. If a Colab MCP tool returns an error, report the exact error clearly instead of silently falling back to local Python.
 
-1. **Structure every notebook into 5 clear Markdown-headed sections:**
-   - **Title & Provenance** (research question, exact BigQuery table, pull date, `N`)
-   - **1. Setup & Reproducibility** (explicit imports, `np.random.seed(42)`, Colab Secrets for API keys—never hardcoded)
-   - **2. Data Quality & Descriptive Checks** (shape, missingness table, min/median/mean/max)
-   - **3. Statistical Analysis or Specialty Model** (interpretable test/model with effect size + uncertainty, or `alphagenome` variant scoring for genomics)
-   - **4. Publication-Ready Figure** (high-DPI `>= 150`, colorblind-safe Okabe-Ito or viridis palette, labeled axes with units, clean source caption)
-2. **Execute on Colab MCP & Verify:**
-   - Provision or reuse a Colab runtime (`list_runtimes` / `create_runtime`), open a session (`create_session`), and run the analysis code via `execute_code` on the Colab MCP server.
-   - Save the verified code and outputs into a clean `.ipynb` file at `notebooks/<track>_analysis.ipynb` so the notebook is reproducible in the workspace.
-   - Report **only** verified numbers printed by `execute_code`.
+Follow `./references/colab_and_alphagenome_guide.md` to run the analysis on Colab MCP and save the verified notebook to `notebooks/<track>_analysis.ipynb`:
+
+1. **Provision & Execute on Colab MCP first:**
+   - Call `list_runtimes` (reuse an active runtime if available, otherwise call `create_runtime`), open a kernel session with `create_session`, and execute each analysis block via `execute_code`.
+   - Structure the analysis into 5 clear steps:
+     - **Setup & Reproducibility** (explicit imports, `np.random.seed(42)`, Colab Secrets / env vars—never hardcoded keys)
+     - **Data Quality & Descriptive Checks** (shape, missingness table, min/median/mean/max)
+     - **Statistical Analysis or Specialty Model** (interpretable test/model with effect size + uncertainty, or `alphagenome` variant scoring for genomics)
+     - **Publication-Ready Figure** (high-DPI `>= 150`, colorblind-safe Okabe-Ito or viridis palette, labeled axes with units, clean source caption)
+     - **Verified Summary** (print exact numbers from the Colab execution)
+2. **Save the Verified Local Notebook:**
+   - Write the executed code and verified outputs into `notebooks/<track>_analysis.ipynb` with Markdown headers matching the 5 sections above.
+   - Report **only** verified numbers printed by `execute_code` on the Colab runtime.
    - If the user is on the Genomics track without an `ALPHA_GENOME_API_KEY`, follow the graceful fallback in `./references/colab_and_alphagenome_guide.md` and label any sample data explicitly as synthetic/sample.
 3. **Suggest Next Steps:**
    - Offer 2 concrete follow-up questions (one conceptual for non-coders, one technical stretch for coders) and remind them they can run `/methods-writeup` next.

@@ -44,7 +44,7 @@ const TRACKS = {
         short: "Colab + AlphaGenome",
         title: "Score variants in Colab MCP + AlphaGenome",
         prompt:
-          "Create and run a Colab notebook in notebooks/genomics_alphagenome.ipynb that installs alphagenome, loads ALPHA_GENOME_API_KEY safely from Colab Secrets (never hardcoded), scores our extracted variants for gene expression and splicing impact, and plots a colorblind-safe comparison chart. If no API key is configured, show the exact Colab Secrets steps and demonstrate the chart with a clearly labeled sample output table.",
+          "Use the Colab MCP server (create_runtime -> create_session -> execute_code — do not run locally) to run Python on a remote Google Colab runtime: install alphagenome, load ALPHA_GENOME_API_KEY safely from Colab Secrets or env (never hardcoded), score our extracted variants for gene expression and splicing impact, and plot a colorblind-safe comparison chart. Tell me the Colab runtime ID, save the executed notebook to notebooks/genomics_alphagenome.ipynb, and if no API key is configured, show the exact setup steps with a clearly labeled sample output table.",
         stretch:
           "Cross-check the top-scoring variants against ClinVar using the installed DeepMind Science skill."
       },
@@ -88,7 +88,7 @@ const TRACKS = {
         short: "Colab MCP",
         title: "Model & plot in Colab MCP",
         prompt:
-          "Create and run a Colab notebook in notebooks/social_science_analysis.ipynb that loads our county cohort, checks missing values, fits an interpretable regression predicting broadband adoption from income and education, identifies the top 10 positive and negative outlier counties, and produces a colorblind-safe scatter plot.",
+          "Use the Colab MCP server (create_runtime -> create_session -> execute_code — do not run locally) to run our analysis on a remote Google Colab runtime: load our county cohort, check missing values, fit an interpretable regression predicting broadband adoption from income and education, identify the top 10 positive and negative outlier counties, and produce a colorblind-safe scatter plot. Tell me the Colab runtime ID and save the executed notebook to notebooks/social_science_analysis.ipynb.",
         stretch:
           "Add an urban/rural interaction with HC3 robust standard errors in statsmodels, and pull 3 broadband-equity citations via the OpenAlex literature skill."
       },
@@ -132,7 +132,7 @@ const TRACKS = {
         short: "Colab MCP",
         title: "Model trends & plot in Colab MCP",
         prompt:
-          "Create and run a Colab notebook in notebooks/climate_trends.ipynb that computes 30-year warming slopes per region relative to a 1995–2004 baseline, runs statistical significance checks, and creates a colorblind-safe regional temperature anomaly chart with units and source caption.",
+          "Use the Colab MCP server (create_runtime -> create_session -> execute_code — do not run locally) to run our trend analysis on a remote Google Colab runtime: compute 30-year warming slopes per region relative to a 1995–2004 baseline, run statistical significance checks, and create a colorblind-safe regional temperature anomaly chart with units and source caption. Tell me the Colab runtime ID and save the executed notebook to notebooks/climate_trends.ipynb.",
         stretch:
           "Compute the 95th-percentile extreme heat day count per decade and test whether extremes are rising faster than the mean."
       },
@@ -176,7 +176,7 @@ const TRACKS = {
         short: "Colab MCP",
         title: "Compare regions & plot in Colab MCP",
         prompt:
-          "Create and run a Colab notebook in notebooks/public_health_analysis.ipynb that computes the charge-to-payment ratio by state, compares US Census regions statistically, and produces a colorblind-safe dot plot or boxplot with clear dollar units and source notes.",
+          "Use the Colab MCP server (create_runtime -> create_session -> execute_code — do not run locally) to run our analysis on a remote Google Colab runtime: compute the charge-to-payment ratio by state, compare US Census regions statistically, and produce a colorblind-safe dot plot or boxplot with clear dollar units and source notes. Tell me the Colab runtime ID and save the executed notebook to notebooks/public_health_analysis.ipynb.",
         stretch:
           "Use the PubMed or OpenAlex skill to pull 3 peer-reviewed references on US geographic healthcare cost variation."
       },
