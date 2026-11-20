@@ -33,7 +33,7 @@ Create these folders (do not overwrite existing user files without asking):
 
 ## Step 3: Verify MCP Readiness (Non-Blocking)
 
-1. Check whether `higher-ed-research-bigquery` and `higher-ed-research-colab` MCP tools are visible in the current session.
+1. Check whether the plugin's BigQuery (`bq`) and Colab (`colab`) MCP tools are visible in the current session.
 2. If either MCP server is missing or reports an auth error:
    - Remind the user to run the Google Cloud ADC auth commands from the workshop Setup panel (`gcloud auth application-default login` and `gcloud auth application-default set-quota-project <PROJECT_ID>`), then reload MCP servers if needed.
    - Mention that `checkpoints/README.md` provides a synthetic-sample fallback if they want to continue immediately.

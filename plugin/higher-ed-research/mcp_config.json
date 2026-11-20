@@ -1,12 +1,32 @@
 {
   "mcpServers": {
-    "higher-ed-research-bigquery": {
+    "bq": {
       "serverUrl": "https://bigquery.googleapis.com/mcp",
-      "authProviderType": "google_credentials"
+      "authProviderType": "google_credentials",
+      "enabledTools": [
+        "list_dataset_ids",
+        "get_dataset_info",
+        "list_table_ids",
+        "get_table_info",
+        "execute_sql_readonly",
+        "get_query_results"
+      ]
     },
-    "higher-ed-research-colab": {
+    "colab": {
       "serverUrl": "https://colaboratory.googleapis.com/mcp",
-      "authProviderType": "google_credentials"
+      "authProviderType": "google_credentials",
+      "enabledTools": [
+        "create_runtime",
+        "get_runtime",
+        "list_runtimes",
+        "list_runtime_specs",
+        "delete_runtime",
+        "create_session",
+        "list_sessions",
+        "delete_session",
+        "execute_code",
+        "get_subscription"
+      ]
     }
   }
 }

@@ -49,8 +49,9 @@ Follow `./references/colab_and_alphagenome_guide.md` to build and run `notebooks
    - **3. Statistical Analysis or Specialty Model** (interpretable test/model with effect size + uncertainty, or `alphagenome` variant scoring for genomics)
    - **4. Publication-Ready Figure** (high-DPI `>= 150`, colorblind-safe Okabe-Ito or viridis palette, labeled axes with units, clean source caption)
 2. **Execute on Colab MCP & Verify:**
-   - Run all cells sequentially on the Colab runtime and confirm zero tracebacks.
-   - Report **only** verified numbers printed by executed cells.
+   - Provision or reuse a Colab runtime (`list_runtimes` / `create_runtime`), open a session (`create_session`), and run the analysis code via `execute_code` on the Colab MCP server.
+   - Save the verified code and outputs into a clean `.ipynb` file at `notebooks/<track>_analysis.ipynb` so the notebook is reproducible in the workspace.
+   - Report **only** verified numbers printed by `execute_code`.
    - If the user is on the Genomics track without an `ALPHA_GENOME_API_KEY`, follow the graceful fallback in `./references/colab_and_alphagenome_guide.md` and label any sample data explicitly as synthetic/sample.
 3. **Suggest Next Steps:**
    - Offer 2 concrete follow-up questions (one conceptual for non-coders, one technical stretch for coders) and remind them they can run `/methods-writeup` next.

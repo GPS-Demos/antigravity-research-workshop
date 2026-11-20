@@ -17,8 +17,8 @@ agy plugin install https://github.com/GPS-Demos/antigravity-research-workshop/tr
 ## What's Included
 
 - **MCP Servers** (`mcp_config.json`, installs enabled using Google Application Default Credentials):
-  - `higher-ed-research-bigquery` (`https://bigquery.googleapis.com/mcp`)
-  - `higher-ed-research-colab` (`https://colaboratory.googleapis.com/mcp`)
+  - `bq` (`https://bigquery.googleapis.com/mcp`, read-only discovery & query tools)
+  - `colab` (`https://colaboratory.googleapis.com/mcp`, runtime/session/code execution tools)
 - **Skills**:
   - `/start-workshop` — Scaffolds a clean local workspace (`queries/`, `notebooks/`, `reports/`, `checkpoints/`) and writes your chosen discipline track brief (Genomics & AlphaGenome, Social Science, Climate, or Public Health).
   - `/bq-to-colab-workflow` — Schema discovery → BigQuery dry-run cost check → plain-English SQL → reproducible Google Colab notebook, statistical checks, and publication-ready visualization (with AlphaGenome + Colab Secrets guidance).
