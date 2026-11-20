@@ -36,6 +36,9 @@ python3 -m http.server 8080 --directory landing-page
 
 Then open `http://localhost:8080`.
 
-## Disclaimer & License
+## Disclaimer, Terms & License
 
-This repository contains non-production workshop and example materials provided as-is under the [Apache License 2.0](LICENSE) (Copyright 2026 Google LLC).
+- **Demonstration Purposes Only:** This repository contains example and workshop code provided for demonstration purposes only and is not an officially supported Google product. It is provided "as-is" without warranty or support commitment.
+- **Google Cloud Terms:** Use of Google Cloud services (including BigQuery and Google Colab) and Google Antigravity is subject to the [Google Cloud Terms of Service](https://cloud.google.com/terms) and applicable product terms.
+- **Vulnerability Reporting:** This repository is not eligible for the Google Open Source Vulnerability Rewards Program (VRP); please report any issues via GitHub Issues.
+- **License:** Licensed under the [Apache License 2.0](LICENSE) (Copyright 2026 Google LLC).
