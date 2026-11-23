@@ -64,6 +64,11 @@ cleanup() {
 }
 trap cleanup EXIT
 
+if [[ "$REPO_URL" != https://* ]]; then
+  echo "Error: Repository URL must start with https://"
+  exit 1
+fi
+
 if [[ -n "$SCRIPT_DIR" && -d "$SCRIPT_DIR/starter-project" && -d "$SCRIPT_DIR/plugin/higher-ed-research" ]]; then
   SRC_ROOT="$SCRIPT_DIR"
 else
@@ -72,7 +77,7 @@ else
     exit 1
   fi
   TMP_CLONE="$(mktemp -d)"
-  git clone --depth 1 "$REPO_URL" "$TMP_CLONE"
+  git clone --depth 1 -- "$REPO_URL" "$TMP_CLONE"
   SRC_ROOT="$TMP_CLONE"
 fi
 
@@ -87,14 +92,8 @@ rm -rf "$PLUGIN_DEST"
 cp -R "$SRC_ROOT/plugin/higher-ed-research" "$PLUGIN_DEST"
 
 if [[ -n "$GCP_PROJECT_ID" ]]; then
-  python3 - "$PLUGIN_DEST/mcp_config.json" "$GCP_PROJECT_ID" <<'PY'
-import sys
-path, project_id = sys.argv[1], sys.argv[2]
-with open(path, "r", encoding="utf-8") as f:
-    text = f.read()
-with open(path, "w", encoding="utf-8") as f:
-    f.write(text.replace("${GCP_PROJECT_ID}", project_id))
-PY
+  echo "      Note: BigQuery & Colab MCP use Google Cloud ADC. Run:"
+  echo "      gcloud config set project \"$GCP_PROJECT_ID\" && gcloud auth application-default set-quota-project \"$GCP_PROJECT_ID\""
 fi
 
 if [[ "$SKIP_SCIENCE_SKILLS" == "false" ]]; then

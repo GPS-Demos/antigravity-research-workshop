@@ -45,13 +45,17 @@ if ($PSScriptRoot) {
   }
 }
 
+if ($Repo -notmatch '^https://') {
+  throw "Repository URL must start with https://"
+}
+
 try {
   if (-not $SrcRoot) {
     if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
       throw "git is required to download the workshop starter files."
     }
     $TmpClone = Join-Path ([System.IO.Path]::GetTempPath()) ("agy-workshop-" + [System.Guid]::NewGuid().ToString("N"))
-    git clone --depth 1 $Repo $TmpClone
+    git clone --depth 1 -- $Repo $TmpClone
     $SrcRoot = $TmpClone
   }
 
@@ -66,8 +70,8 @@ try {
   Copy-Item -Recurse -Force "$SrcRoot\plugin\higher-ed-research" $PluginDest
 
   if ($Project) {
-    $McpPath = "$PluginDest\mcp_config.json"
-    (Get-Content -Raw $McpPath).Replace('${GCP_PROJECT_ID}', $Project) | Set-Content -Encoding UTF8 $McpPath
+    Write-Host "      Note: BigQuery & Colab MCP use Google Cloud ADC. Run:"
+    Write-Host "      gcloud config set project `"$Project`" && gcloud auth application-default set-quota-project `"$Project`""
   }
 
   if (-not $SkipScienceSkills) {

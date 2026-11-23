@@ -205,14 +205,14 @@ const nextBtn = document.getElementById("next-lab-btn");
 const progressEl = document.getElementById("lab-progress");
 
 function copyText(text, btn) {
-  if (!text) return;
+  if (!text || !navigator.clipboard) return;
   navigator.clipboard.writeText(text).then(() => {
     const orig = btn.textContent;
     btn.textContent = "Copied";
     setTimeout(() => {
       btn.textContent = orig;
     }, 1500);
-  });
+  }).catch(() => {});
 }
 
 function renderAuthCommand() {
@@ -237,14 +237,23 @@ function renderLabs() {
   callout.classList.toggle("hidden", !track.showAlphaGenomeCallout);
 
   const tabsEl = document.getElementById("lab-tabs");
-  tabsEl.innerHTML = "";
+  tabsEl.replaceChildren();
   track.labs.forEach((lab, idx) => {
     const tab = document.createElement("button");
     tab.type = "button";
     tab.role = "tab";
     tab.setAttribute("aria-selected", String(idx === currentLabIndex));
     tab.className = "lab-tab" + (idx === currentLabIndex ? " active" : "");
-    tab.innerHTML = `<span class="lab-tab-num">${lab.num}</span><span class="lab-tab-short">${lab.short}</span>`;
+
+    const numSpan = document.createElement("span");
+    numSpan.className = "lab-tab-num";
+    numSpan.textContent = lab.num;
+
+    const shortSpan = document.createElement("span");
+    shortSpan.className = "lab-tab-short";
+    shortSpan.textContent = lab.short;
+
+    tab.append(numSpan, shortSpan);
     tab.addEventListener("click", () => {
       currentLabIndex = idx;
       renderLabs();
@@ -254,24 +263,43 @@ function renderLabs() {
 
   const lab = track.labs[currentLabIndex];
   const viewEl = document.getElementById("active-lab-view");
-  viewEl.innerHTML = `
-    <article class="lab-card">
-      <div class="lab-header">
-        <h3>${lab.num}. ${lab.title}</h3>
-      </div>
-      <div class="prompt-box">
-        <div class="prompt-top">
-          <span>Prompt</span>
-          <button type="button" class="prompt-copy">Copy</button>
-        </div>
-        <p class="prompt-text"></p>
-      </div>
-      <p class="stretch"><strong>Optional stretch:</strong> ${lab.stretch}</p>
-    </article>
-  `;
-  viewEl.querySelector(".prompt-text").textContent = lab.prompt;
-  const copyBtn = viewEl.querySelector(".prompt-copy");
+
+  const article = document.createElement("article");
+  article.className = "lab-card";
+
+  const labHeader = document.createElement("div");
+  labHeader.className = "lab-header";
+  const heading = document.createElement("h3");
+  heading.textContent = `${lab.num}. ${lab.title}`;
+  labHeader.appendChild(heading);
+
+  const promptBox = document.createElement("div");
+  promptBox.className = "prompt-box";
+
+  const promptTop = document.createElement("div");
+  promptTop.className = "prompt-top";
+  const promptLabel = document.createElement("span");
+  promptLabel.textContent = "Prompt";
+  const copyBtn = document.createElement("button");
+  copyBtn.type = "button";
+  copyBtn.className = "prompt-copy";
+  copyBtn.textContent = "Copy";
   copyBtn.addEventListener("click", () => copyText(lab.prompt, copyBtn));
+  promptTop.append(promptLabel, copyBtn);
+
+  const promptText = document.createElement("p");
+  promptText.className = "prompt-text";
+  promptText.textContent = lab.prompt;
+  promptBox.append(promptTop, promptText);
+
+  const stretchEl = document.createElement("p");
+  stretchEl.className = "stretch";
+  const stretchLabel = document.createElement("strong");
+  stretchLabel.textContent = "Optional stretch:";
+  stretchEl.append(stretchLabel, " ", lab.stretch);
+
+  article.append(labHeader, promptBox, stretchEl);
+  viewEl.replaceChildren(article);
 
   prevBtn.disabled = currentLabIndex === 0;
   nextBtn.disabled = currentLabIndex === track.labs.length - 1;
