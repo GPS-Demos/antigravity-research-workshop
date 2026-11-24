@@ -57,14 +57,14 @@
 
         <div class="panel">
           <div class="step-row">
-            <span class="label">1. Sign in to Antigravity</span>
+            <span class="label">1. Sign in &amp; open a clean folder</span>
             <p class="note">
-              Open <a href="https://antigravity.google/download" target="_blank" rel="noopener noreferrer">Antigravity Desktop</a> and sign in with your Google account (or open <a href="https://shell.cloud.google.com" target="_blank" rel="noopener noreferrer">Cloud Shell</a> and run <code>agy</code> to authenticate in your browser).
+              Open <a href="https://antigravity.google/download" target="_blank" rel="noopener noreferrer">Antigravity Desktop</a> and sign in with your Google account (or open <a href="https://shell.cloud.google.com" target="_blank" rel="noopener noreferrer">Cloud Shell</a> and run <code>agy</code>). Open a fresh, empty folder (for example, <code>antigravity-workshop</code>) so your queries, notebooks, and reports stay neatly contained.
             </p>
           </div>
 
           <div class="step-row">
-            <span class="label">2. Authenticate Google Cloud (for BigQuery &amp; Colab MCP)</span>
+            <span class="label">2. Enable APIs &amp; authenticate Google Cloud</span>
             <div class="field-grid">
               <div class="field">
                 <label class="sublabel" for="account-input">Google Account (email)</label>
@@ -82,10 +82,13 @@
               </div>
               <pre><code id="auth-command"></code></pre>
             </div>
+            <p class="note">
+              Enables the BigQuery &amp; Colab APIs and requests the Colaboratory OAuth scope up front so Lab 03 works without re-authenticating.
+            </p>
           </div>
 
           <div class="step-row">
-            <span class="label">3. Install plugins &amp; start workspace</span>
+            <span class="label">3. Install plugins</span>
             <div class="terminal">
               <div class="terminal-bar">
                 <span>Paste in Antigravity or terminal</span>
@@ -93,12 +96,22 @@
               </div>
               <pre><code id="setup-command">agy plugin install https://github.com/GPS-Demos/antigravity-research-workshop/tree/main/plugin/higher-ed-research &amp;&amp; agy plugin install https://github.com/google-deepmind/science-skills</code></pre>
             </div>
+            <p class="note">
+              Installs the <strong>Higher-Ed Research Kit</strong> (3 skills + BigQuery &amp; Colab MCPs) plus Google DeepMind's <strong>Science</strong> pack (40 skills, required for Genomics). Prefer fewer skills outside Genomics? Toggle <code>science</code> off anytime in <strong>Customizations &rarr; Plugins</strong> (takes effect live). Start a new conversation after installing, or restart Antigravity if BigQuery/Colab tools don't appear.
+            </p>
+          </div>
+
+          <div class="step-row">
+            <span class="label">4. Pick your track &amp; start</span>
+            <p class="note">
+              Choose a track on the right (currently <strong id="selected-track-name">Genomics &amp; AlphaGenome</strong>)&mdash;clicking a track updates this command automatically:
+            </p>
             <div class="terminal">
               <div class="terminal-bar">
-                <span>Then paste in a new Antigravity conversation</span>
+                <span>Paste in a new Antigravity conversation</span>
                 <button type="button" class="copy-btn" id="copy-start-btn">Copy</button>
               </div>
-              <pre><code id="start-command">/start-workshop</code></pre>
+              <pre><code id="start-command">/start-workshop track=genomics</code></pre>
             </div>
           </div>
         </div>

@@ -1,8 +1,8 @@
 ---
 name: bq-to-colab-workflow
 description: >-
-  End-to-end academic research workflow connecting BigQuery MCP (schema discovery,
-  dry-run cost checks, read-only SQL cohort extraction) to Google Colab MCP
+  End-to-end academic research workflow connecting BigQuery MCP (live schema
+  discovery, read-only SQL cohort extraction) to Google Colab MCP
   (reproducible Python notebooks, statistical tests, publication-ready charts, and
   specialty science SDKs like AlphaGenome). Trigger on /bq-to-colab-workflow,
   "query BigQuery and analyze in Colab", or "extract a cohort and plot it".
@@ -11,29 +11,26 @@ license: Apache-2.0
 
 # BigQuery to Colab Research Workflow (`/bq-to-colab-workflow`)
 
-Guide researchers—both non-coders and computational scientists—from a research question to a cost-checked BigQuery SQL query and an executed, reproducible Google Colab notebook.
+Guide researchers—both non-coders and computational scientists—from a research question to a verified BigQuery SQL query and an executed, reproducible Google Colab notebook.
 
-> **HUMAN-IN-THE-LOOP RESEARCH GATE:** Before running any full BigQuery query or statistical model, pause to show the researcher (1) the plain-English data definition and filters, and (2) the dry-run bytes-scanned estimate. Never fabricate column names, query results, or p-values.
+> **RESEARCH INTEGRITY RULE:** Always verify column names against the live BigQuery schema, run read-only queries (`SELECT` only), and report exact outputs from BigQuery and Colab execution. Never fabricate column names, query results, or p-values.
 
-Consult `./references/public_datasets_and_cost_rules.md` for dataset-specific gotchas (such as NOAA `9999.9` sentinels and BigQuery Sandbox limits) and `./references/colab_and_alphagenome_guide.md` for Colab notebook structure and safe API-key handling.
+Consult `./references/public_datasets_and_cost_rules.md` for dataset-specific gotchas (such as NOAA `9999.9` sentinels and denominator columns) and `./references/colab_and_alphagenome_guide.md` for Colab notebook structure and safe API-key handling.
 
 ---
 
-## Phase 1: Schema Discovery & Cost-Safe Cohort Extraction (BigQuery MCP)
+## Phase 1: Schema Discovery & Read-Only Cohort Extraction (BigQuery MCP)
 
 1. **Discover schemas live (never guess column names):**
    - Call BigQuery MCP metadata tools (`list_dataset_ids`, `list_table_ids`, `get_table_info`) to inspect the exact table name, column types, partitioning/clustering, and row count.
-2. **Draft & explain SQL in plain English:**
+2. **Draft clean SQL & explain in plain English:**
    - Write Standard SQL (`SELECT` only—never `DROP`, `DELETE`, `UPDATE`, `TRUNCATE`).
    - Select only the columns needed (never `SELECT *` on wide public tables).
    - Apply explicit year/region/gene filters early.
-   - Before executing, give a 2–3 sentence plain-English explanation of what the query measures so non-coders can verify the methodological choice.
-3. **Mandatory Dry-Run Cost Check:**
-   - Run a dry-run / bytes-scanned check first (see `./references/public_datasets_and_cost_rules.md`).
-   - Report the estimated bytes scanned (`MB` or `GB`). If the estimate exceeds **2 GB** for a workshop query, tighten filters or ask the user for explicit approval before executing.
-4. **Execute Read-Only & Persist SQL:**
-   - Execute using the read-only query tool (`execute_sql_readonly` or equivalent).
-   - Save the exact SQL to `queries/<track>_cohort.sql` with a header comment: dataset, table, UTC date, dry-run size, and plain-English description.
+   - Include a 2–3 sentence plain-English explanation of what the query measures so non-coders can verify the methodological choice.
+3. **Execute Read-Only & Persist SQL (No Scan-Size Pause):**
+   - Execute directly using the read-only query tool (`execute_sql_readonly` or equivalent)—do **not** pause or block on a workshop scan-size threshold.
+   - Save the exact SQL to `queries/<track>_cohort.sql` with a header comment: dataset, table, UTC date, and plain-English description.
    - Report exact row counts and check for nulls or sentinel missing values.
 
 ---

@@ -34,10 +34,10 @@ Create these folders (do not overwrite existing user files without asking):
 ## Step 3: Verify MCP Readiness (Non-Blocking)
 
 1. Check whether the plugin's BigQuery (`bq`) and Colab (`colab`) MCP tools are visible in the current session.
-2. If either MCP server is missing or reports an auth error:
-   - Remind the user to run the Google Cloud ADC auth commands from the workshop Setup panel (`gcloud auth application-default login` and `gcloud auth application-default set-quota-project <PROJECT_ID>`), then reload MCP servers if needed.
+2. If either MCP server is missing or reports an auth or scope error:
+   - Remind the user to run the Google Cloud Setup command from the workshop page (enables `bigquery.googleapis.com` and `colaboratory.googleapis.com`, authenticates ADC with `--scopes="https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/colaboratory,https://www.googleapis.com/auth/userinfo.email,openid"`, and sets the quota project), then start a new conversation or restart Antigravity if tools still do not appear.
    - Mention that `checkpoints/README.md` provides a synthetic-sample fallback if they want to continue immediately.
-3. Check whether official Google DeepMind `science` skills (e.g., `alphagenome-single-variant-analysis`, `clinvar-database`, `literature-search-openalex`) are available and note them briefly.
+3. Check whether official Google DeepMind `science` skills (e.g., `alphagenome-single-variant-analysis`, `clinvar-database`, `literature-search-openalex`) are available and note briefly that users who want a leaner setup outside Genomics can toggle `science` off anytime in **Customizations → Plugins**.
 
 ## Step 4: Hand Off to Lab 01
 

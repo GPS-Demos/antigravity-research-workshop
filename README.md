@@ -4,19 +4,21 @@ Hands-on, 90-minute Google Antigravity training for higher-education researchers
 
 ## Quick Start
 
-1. Download [Google Antigravity](https://antigravity.google/download) and sign in with your Google account *(or open [Google Cloud Shell](https://shell.cloud.google.com) on a locked-down laptop and run `agy`)*.
-2. Authenticate Google Cloud Application Default Credentials (for BigQuery MCP and Colab MCP):
+1. Download [Google Antigravity](https://antigravity.google/download), sign in with your Google account, and open a clean empty folder *(or open [Google Cloud Shell](https://shell.cloud.google.com) on a locked-down laptop and run `agy`)*.
+2. Enable the BigQuery & Colab APIs and authenticate Google Cloud Application Default Credentials (including the `colaboratory` OAuth scope so Colab MCP works on the first try):
    ```bash
    gcloud auth login YOUR_EMAIL \
      && gcloud config set project YOUR_PROJECT_ID \
-     && gcloud auth application-default login \
+     && gcloud services enable bigquery.googleapis.com colaboratory.googleapis.com \
+     && gcloud auth application-default login --scopes="https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/colaboratory,https://www.googleapis.com/auth/userinfo.email,openid" \
      && gcloud auth application-default set-quota-project YOUR_PROJECT_ID
    ```
-3. Install both the workshop plugin and Google DeepMind's official `science` plugin in one line:
+3. Install both the workshop plugin and Google DeepMind's official `science` plugin (40 skills, required for Genomics) in one line:
    ```bash
    agy plugin install https://github.com/GPS-Demos/antigravity-research-workshop/tree/main/plugin/higher-ed-research && agy plugin install https://github.com/google-deepmind/science-skills
    ```
-4. Start a new Antigravity conversation and type `/start-workshop`.
+   > **Prefer fewer skills outside Genomics?** Open **Customizations → Plugins → `science`** in Antigravity to toggle it off (or uninstall it) anytime—changes take effect live without restarting.
+4. Start a new Antigravity conversation (or restart Antigravity if the BigQuery/Colab MCP tools don't appear yet) and run `/start-workshop track=<genomics|social-science|climate|public-health>`.
 
 ## Where to Look in This Repo
 

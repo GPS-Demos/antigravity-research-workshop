@@ -13,7 +13,7 @@
 1. **Plan & Explore (Antigravity Core):**
    > *"Read `tracks/social-science.md`. Propose a plain-English 4-step plan to answer this research question using BigQuery MCP and Colab MCP."*
 2. **Extract County Cohort (BigQuery MCP):**
-   > *"Using BigQuery MCP, list the available county-level tables in `bigquery-public-data.census_bureau_acs` and inspect the latest table's schema. Check query cost with a dry run, then pull county FIPS (`geo_id`), total population, median household income, bachelor's degree counts, and broadband subscription counts. Compute clean percentages, explain the SQL in plain English, and save it to `queries/social_science_acs.sql`."*
+   > *"Using BigQuery MCP, list the available county-level tables in `bigquery-public-data.census_bureau_acs` and inspect the latest table's schema. Pull county FIPS (`geo_id`), total population, median household income, bachelor's degree counts, and broadband subscription counts. Compute clean percentages, explain the SQL in plain English, and save it to `queries/social_science_acs.sql`."*
 3. **Analyze & Visualize (Colab MCP):**
    > *"Create and run a Colab notebook in `notebooks/social_science_analysis.ipynb` that loads this county dataset, checks missing values, fits an interpretable regression predicting broadband adoption from income and education, identifies the top 10 positive and negative outlier counties, and produces a colorblind-safe, publication-ready chart."*
 4. **Methods Summary:**

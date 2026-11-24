@@ -3,9 +3,9 @@
 Follow these standing rules whenever assisting with academic research tasks in this workspace:
 
 1. **No Fabricated Results or Citations**: Never invent statistics, p-values, sample sizes, dataset column names, or literature citations. Always verify column names against the live schema and report exact outputs from BigQuery or Colab execution.
-2. **BigQuery Cost & Safety Guardrails**:
+2. **BigQuery Safety & Schema Hygiene**:
    - Always inspect dataset and table metadata before writing SQL.
-   - Always check estimated bytes processed (dry run) or apply explicit filters and `LIMIT` clauses before running exploratory queries.
+   - Project only needed columns (avoid `SELECT *` on wide public tables) and apply explicit `WHERE` filters before aggregating.
    - Never run destructive DDL/DML (`DROP`, `DELETE`, `TRUNCATE`, `UPDATE`) on shared or public datasets.
 3. **Secret & Data Privacy Hygiene**:
    - Never hardcode API keys (such as `ALPHA_GENOME_API_KEY`), OAuth tokens, or credentials in scripts, notebooks, or markdown files. Use Colab Secrets or environment variables.
