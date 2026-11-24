@@ -26,14 +26,14 @@ Hands-on, 90-minute Google Antigravity training for higher-education researchers
 | :--- | :--- | :--- |
 | [`plugin/higher-ed-research/`](plugin/higher-ed-research/) | **Participants & Developers** | The Antigravity plugin (`plugin.json`, BigQuery + Colab `mcp_config.json`, standing rules, and `/start-workshop`, `/bq-to-colab-workflow`, `/methods-writeup` skills). |
 | [`starter-project/`](starter-project/) | **Participants** | Plain-English briefs for all 4 discipline tracks (Genomics & AlphaGenome, Social Science, Climate, Public Health) and checkpoint fallback instructions. |
-| [`landing-page/`](landing-page/) | **Workshop Hosting Only** | Static HTML/CSS/JS source for the workshop launchpad web page (participants don't need to edit or run this). |
+| [`docs/`](docs/) | **Workshop Hosting Only** | Static HTML/CSS/JS source for the workshop launchpad web page (GitHub Pages–ready from `main` / `/docs`; participants don't need to edit or run this). |
 | [`facilitator-guide/`](facilitator-guide/) | **Instructors** | 90-minute run-of-show, timing cues, and sandbox setup options. |
 | [`scripts/`](scripts/) | **Optional Fallback** | Shell setup scripts (`setup.sh` / `setup.ps1`) if `agy plugin install` isn't available on PATH. |
 
 ## Preview the Workshop Page Locally (Instructors)
 
 ```bash
-python3 -m http.server 8080 --directory landing-page
+python3 -m http.server 8080 --directory docs
 ```
 
 Then open `http://localhost:8080`.

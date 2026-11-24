@@ -10,7 +10,7 @@
      - A per-query maximum-bytes-billed cap (e.g., 10 GB)
    - **Option C — Attendee Free BigQuery Sandbox:** Send attendees 3-minute pre-work instructions to create a free BigQuery Sandbox project (1 TB/month of public-dataset queries, no credit card required).
 2. **Publish the Landing Page:**
-   - Enable **GitHub Pages** on `GPS-Demos/antigravity-research-workshop` serving `landing-page/`.
+   - Enable **GitHub Pages** on `GPS-Demos/antigravity-research-workshop` serving **Branch: `main` / `/docs`** (serves `docs/` directly at `https://gps-demos.github.io/antigravity-research-workshop/`).
 3. **Optional Pre-Work for Genomics Track Attendees:**
    - Share [alphagenomedocs.com](https://www.alphagenomedocs.com/) so attendees choosing the Genomics track can grab a free non-commercial `ALPHA_GENOME_API_KEY` ahead of time. Reassure everyone that Lab 03 includes an automatic sample fallback if they skip this step.
 
