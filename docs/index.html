@@ -20,10 +20,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Learn Antigravity for Researchers</title>
   <link rel="icon" type="image/svg+xml" href="assets/antigravity-icon__full-color.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght,ROND@8..144,-10..0,25..150,400..700,0..100&display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital@0;1&display=swap" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -64,7 +60,13 @@
           </div>
 
           <div class="step-row">
-            <span class="label">2. Enable APIs &amp; authenticate Google Cloud</span>
+            <div class="step-head">
+              <span class="label">2. Enable APIs &amp; authenticate Google Cloud</span>
+              <div class="chips os-toggle" id="os-picker" role="group" aria-label="Operating system">
+                <button type="button" class="os-pill active" data-os="unix" aria-pressed="true">macOS / Linux</button>
+                <button type="button" class="os-pill" data-os="windows" aria-pressed="false">Windows (PowerShell)</button>
+              </div>
+            </div>
             <div class="field-grid">
               <div class="field">
                 <label class="sublabel" for="account-input">Google Account (email)</label>
@@ -77,13 +79,13 @@
             </div>
             <div class="terminal">
               <div class="terminal-bar">
-                <span>Run in terminal or Cloud Shell</span>
+                <span id="auth-terminal-label">Run in terminal or Cloud Shell</span>
                 <button type="button" class="copy-btn" id="copy-auth-btn">Copy</button>
               </div>
               <pre><code id="auth-command"></code></pre>
             </div>
             <p class="note">
-              Enables the BigQuery &amp; Colab APIs and requests the Colaboratory OAuth scope up front so Lab 03 works without re-authenticating.
+              Enables the BigQuery, Colab, and Vertex AI APIs and requests the Colaboratory OAuth scope up front so Antigravity Desktop Pay As You Go and Lab 03 work on the first try. Already have an existing Google Cloud setup on this laptop? Use the attendee helper script (<a href="https://github.com/GPS-Demos/antigravity-research-workshop/blob/main/scripts/workshop-auth-check.sh" target="_blank" rel="noopener noreferrer"><code>workshop-auth-check.sh</code></a> on macOS/Linux or <a href="https://github.com/GPS-Demos/antigravity-research-workshop/blob/main/scripts/workshop-auth-check.ps1" target="_blank" rel="noopener noreferrer"><code>workshop-auth-check.ps1</code></a> on Windows PowerShell after running <code>Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass</code>) for automatic ADC backup/restore, optional <code>--isolated</code> mode, and a 4-point readiness check.
             </p>
           </div>
 
@@ -91,7 +93,7 @@
             <span class="label">3. Install plugins</span>
             <div class="terminal">
               <div class="terminal-bar">
-                <span>Paste in Antigravity or terminal</span>
+                <span id="setup-terminal-label">Paste in Antigravity or terminal</span>
                 <button type="button" class="copy-btn" id="copy-setup-btn">Copy</button>
               </div>
               <pre><code id="setup-command">agy plugin install https://github.com/GPS-Demos/antigravity-research-workshop/tree/main/plugin/higher-ed-research &amp;&amp; agy plugin install https://github.com/google-deepmind/science-skills</code></pre>

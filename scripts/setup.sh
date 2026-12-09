@@ -92,8 +92,8 @@ rm -rf "$PLUGIN_DEST"
 cp -R "$SRC_ROOT/plugin/higher-ed-research" "$PLUGIN_DEST"
 
 if [[ -n "$GCP_PROJECT_ID" ]]; then
-  echo "      Note: BigQuery & Colab MCP use Google Cloud ADC. Run:"
-  echo "      gcloud config set project \"$GCP_PROJECT_ID\" && gcloud auth application-default set-quota-project \"$GCP_PROJECT_ID\""
+  echo "      Note: BigQuery, Colab & Vertex AI use Google Cloud ADC. Run:"
+  echo "      gcloud config set project \"$GCP_PROJECT_ID\" && gcloud services enable bigquery.googleapis.com colaboratory.googleapis.com aiplatform.googleapis.com && gcloud auth application-default set-quota-project \"$GCP_PROJECT_ID\""
 fi
 
 if [[ "$SKIP_SCIENCE_SKILLS" == "false" ]]; then

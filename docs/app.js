@@ -427,10 +427,19 @@ const TRACKS = {
 
 let currentTrack = "genomics";
 let currentLabIndex = 0;
+let currentOs =
+  typeof navigator !== "undefined" &&
+  typeof navigator.userAgent === "string" &&
+  navigator.userAgent.includes("Windows")
+    ? "windows"
+    : "unix";
 
 const accountInputEl = document.getElementById("account-input");
 const projectInputEl = document.getElementById("project-input");
 const authCommandEl = document.getElementById("auth-command");
+const authTerminalLabelEl = document.getElementById("auth-terminal-label");
+const setupCommandEl = document.getElementById("setup-command");
+const setupTerminalLabelEl = document.getElementById("setup-terminal-label");
 const startCommandEl = document.getElementById("start-command");
 const selectedTrackNameEl = document.getElementById("selected-track-name");
 const prevBtn = document.getElementById("prev-lab-btn");
@@ -456,12 +465,50 @@ function renderAuthCommand() {
     "https://www.googleapis.com/auth/colaboratory," +
     "https://www.googleapis.com/auth/userinfo.email," +
     "openid";
-  authCommandEl.textContent =
-    `gcloud auth login ${account} && ` +
-    `gcloud config set project ${project} && ` +
-    `gcloud services enable bigquery.googleapis.com colaboratory.googleapis.com && ` +
-    `gcloud auth application-default login --scopes="${scopes}" && ` +
-    `gcloud auth application-default set-quota-project ${project}`;
+  const apis =
+    "bigquery.googleapis.com colaboratory.googleapis.com aiplatform.googleapis.com";
+
+  if (currentOs === "windows") {
+    if (authTerminalLabelEl) {
+      authTerminalLabelEl.textContent = "Run in Windows PowerShell 5.1+";
+    }
+    authCommandEl.textContent = [
+      `gcloud auth login ${account}`,
+      `gcloud config set project ${project}`,
+      `gcloud services enable ${apis}`,
+      `gcloud auth application-default login '--scopes=${scopes}'`,
+      `gcloud auth application-default set-quota-project ${project}`
+    ].join("\n");
+  } else {
+    if (authTerminalLabelEl) {
+      authTerminalLabelEl.textContent = "Run in terminal or Cloud Shell";
+    }
+    authCommandEl.textContent =
+      `gcloud auth login ${account} && ` +
+      `gcloud config set project ${project} && ` +
+      `gcloud services enable ${apis} && ` +
+      `gcloud auth application-default login --scopes="${scopes}" && ` +
+      `gcloud auth application-default set-quota-project ${project}`;
+  }
+}
+
+function renderSetupCommand() {
+  const workshopPlugin =
+    "agy plugin install https://github.com/GPS-Demos/antigravity-research-workshop/tree/main/plugin/higher-ed-research";
+  const sciencePlugin =
+    "agy plugin install https://github.com/google-deepmind/science-skills";
+
+  if (currentOs === "windows") {
+    if (setupTerminalLabelEl) {
+      setupTerminalLabelEl.textContent = "Paste in Windows PowerShell 5.1+";
+    }
+    setupCommandEl.textContent = `${workshopPlugin}\n${sciencePlugin}`;
+  } else {
+    if (setupTerminalLabelEl) {
+      setupTerminalLabelEl.textContent = "Paste in Antigravity or terminal";
+    }
+    setupCommandEl.textContent = `${workshopPlugin} && ${sciencePlugin}`;
+  }
 }
 
 function renderStartCommand() {
@@ -574,6 +621,23 @@ function renderLabs() {
   progressEl.textContent = `${currentLabIndex + 1} / ${track.labs.length}`;
 }
 
+function syncOsPills() {
+  document.querySelectorAll("#os-picker .os-pill").forEach((b) => {
+    const isActive = b.dataset.os === currentOs;
+    b.classList.toggle("active", isActive);
+    b.setAttribute("aria-pressed", String(isActive));
+  });
+}
+
+document.querySelectorAll("#os-picker .os-pill").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    currentOs = btn.dataset.os;
+    syncOsPills();
+    renderAuthCommand();
+    renderSetupCommand();
+  });
+});
+
 document.querySelectorAll("#track-picker .track-pill").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll("#track-picker .track-pill").forEach((b) => b.classList.remove("active"));
@@ -628,6 +692,8 @@ function setSetupCollapsed(collapsed) {
 hideSetupBtn.addEventListener("click", () => setSetupCollapsed(true));
 showSetupBtn.addEventListener("click", () => setSetupCollapsed(false));
 
+syncOsPills();
 renderAuthCommand();
+renderSetupCommand();
 renderStartCommand();
 renderLabs();

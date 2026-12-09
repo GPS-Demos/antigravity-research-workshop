@@ -70,8 +70,10 @@ try {
   Copy-Item -Recurse -Force "$SrcRoot\plugin\higher-ed-research" $PluginDest
 
   if ($Project) {
-    Write-Host "      Note: BigQuery & Colab MCP use Google Cloud ADC. Run:"
-    Write-Host "      gcloud config set project `"$Project`" && gcloud auth application-default set-quota-project `"$Project`""
+    Write-Host "      Note: BigQuery, Colab & Vertex AI use Google Cloud ADC. Run:"
+    Write-Host "      gcloud config set project `"$Project`""
+    Write-Host "      gcloud services enable bigquery.googleapis.com colaboratory.googleapis.com aiplatform.googleapis.com"
+    Write-Host "      gcloud auth application-default set-quota-project `"$Project`""
   }
 
   if (-not $SkipScienceSkills) {

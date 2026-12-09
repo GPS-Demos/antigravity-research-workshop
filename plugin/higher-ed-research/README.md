@@ -11,11 +11,11 @@ agy plugin install https://github.com/GPS-Demos/antigravity-research-workshop/tr
 ## Authentication Prerequisites
 
 1. **Sign in to Antigravity** (Desktop app or `agy` CLI) and open a clean empty folder.
-2. **Enable BigQuery & Colab APIs and authenticate Google Cloud ADC** (including the `colaboratory` OAuth scope so Colab MCP works on the first try):
+2. **Enable BigQuery, Colab & Vertex AI APIs and authenticate Google Cloud ADC** (including the `colaboratory` OAuth scope so Colab MCP and Antigravity Desktop Pay As You Go work on the first try):
    ```bash
    gcloud auth login YOUR_EMAIL \
      && gcloud config set project YOUR_PROJECT_ID \
-     && gcloud services enable bigquery.googleapis.com colaboratory.googleapis.com \
+     && gcloud services enable bigquery.googleapis.com colaboratory.googleapis.com aiplatform.googleapis.com \
      && gcloud auth application-default login --scopes="https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/colaboratory,https://www.googleapis.com/auth/userinfo.email,openid" \
      && gcloud auth application-default set-quota-project YOUR_PROJECT_ID
    ```
