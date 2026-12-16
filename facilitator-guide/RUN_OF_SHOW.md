@@ -12,7 +12,7 @@
 2. **Publish the Landing Page:**
    - Enable **GitHub Pages** on `GPS-Demos/antigravity-research-workshop` serving **Branch: `main` / `/docs`** (serves `docs/` directly at `https://gps-demos.github.io/antigravity-research-workshop/`).
 3. **Optional Pre-Work for Genomics Track Attendees:**
-   - Share [alphagenomedocs.com](https://www.alphagenomedocs.com/) so attendees choosing the Genomics track can grab a free non-commercial `ALPHA_GENOME_API_KEY` ahead of time. Reassure everyone that Lab 03 includes an automatic sample fallback if they skip this step.
+   - Share [deepmind.google.com/science/alphagenome](https://deepmind.google.com/science/alphagenome/) so attendees choosing the Genomics track can grab a free non-commercial `ALPHAGENOME_API_KEY` ahead of time. Reassure everyone that Lab 03 includes an automatic sample fallback if they skip this step.
 
 ---
 

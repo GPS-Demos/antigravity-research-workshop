@@ -73,7 +73,7 @@ const TRACKS = {
         short: "Colab + AlphaGenome",
         title: "Score variants in Colab MCP + AlphaGenome",
         prompt:
-          "Use the Colab MCP server (create_runtime -> create_session -> execute_code — do not run locally) to run Python on a remote Google Colab runtime: install alphagenome, load ALPHA_GENOME_API_KEY safely from Colab Secrets or env (never hardcoded), score our extracted variants for gene expression and splicing impact, and plot a colorblind-safe comparison chart. Tell me the Colab runtime ID, save the executed notebook to notebooks/genomics_alphagenome.ipynb, and if no API key is configured, show the exact setup steps with a clearly labeled sample output table.",
+          "Use the Colab MCP server (create_runtime -> create_session -> execute_code - do not run locally) to run Python on a remote Google Colab runtime: install alphagenome, load ALPHAGENOME_API_KEY safely from Colab Secrets or env (never hardcoded), score our extracted variants for gene expression and splicing impact, and plot a colorblind-safe comparison chart. Tell me the Colab runtime ID, save the executed notebook to notebooks/genomics_alphagenome.ipynb, and if no API key is configured, show the exact setup steps with a clearly labeled sample output table.",
         stretch:
           "Cross-check the top-scoring variants against ClinVar using the installed DeepMind Science skill.",
         openUnderHood: true,
@@ -120,7 +120,7 @@ const TRACKS = {
   "social-science": {
     title: "Social Science",
     question:
-      "Analyze how broadband access, median household income, and bachelor's degree attainment correlate across US counties—and spot the sharpest outliers.",
+      "Analyze how remote-work adoption, median household income, and bachelor's degree attainment correlate across US counties, and spot the sharpest outliers.",
     showAlphaGenomeCallout: false,
     labs: [
       {
@@ -128,9 +128,9 @@ const TRACKS = {
         short: "Plan",
         title: "Plan your workflow",
         prompt:
-          "Read tracks/social-science.md. Propose a plain-English 4-step plan to analyze US county broadband access, income, and education using BigQuery MCP and Colab MCP. Don't run anything yet.",
+          "Read tracks/social-science.md. Propose a plain-English 4-step plan to analyze US county remote-work adoption, income, education, poverty, and income inequality using BigQuery MCP and Colab MCP. Don't run anything yet.",
         stretch:
-          "Ask Antigravity to list the active skills, MCP tools, and standing rules in your workspace—and list 3 ecological-fallacy caveats for county-level Census ACS data.",
+          "Ask Antigravity to list the active skills, MCP tools, and standing rules in your workspace, and list 3 ecological-fallacy caveats for county-level Census ACS data.",
         underHood: [
           {
             label: "What's running",
@@ -142,7 +142,7 @@ const TRACKS = {
           },
           {
             label: "Watch for",
-            text: "A clear plan detailing how county broadband and education shares will be computed from Census ACS counts."
+            text: "A clear plan detailing how county remote-work (worked_at_home / workers_16_and_over) and education shares will be computed from Census ACS counts."
           }
         ]
       },
@@ -151,7 +151,7 @@ const TRACKS = {
         short: "BigQuery MCP",
         title: "Extract county data with BigQuery MCP",
         prompt:
-          "Using /bq-to-colab-workflow and BigQuery MCP, list the county-level tables in bigquery-public-data.census_bureau_acs and inspect the latest table's schema. Extract county geo_id, total population, median household income, bachelor's degree percentage, and broadband subscription percentage. Explain the SQL in plain English and save it to queries/social_science_acs.sql.",
+          "Using /bq-to-colab-workflow and BigQuery MCP, list the county-level tables in bigquery-public-data.census_bureau_acs and inspect the latest table's schema. Extract county geo_id, total population, median_income, bachelor's degree percentage (from bachelors_degree), remote-work percentage (worked_at_home / workers_16_and_over), poverty, and gini_index. Explain the SQL in plain English and save it to queries/social_science_acs.sql.",
         stretch:
           "Stratify counties into population tiers (rural < 50k, midsize, urban > 250k) inside a SQL CTE.",
         openUnderHood: true,
@@ -175,9 +175,9 @@ const TRACKS = {
         short: "Colab MCP",
         title: "Model & plot in Colab MCP",
         prompt:
-          "Use the Colab MCP server (create_runtime -> create_session -> execute_code — do not run locally) to run our analysis on a remote Google Colab runtime: load our county cohort, check missing values, fit an interpretable regression predicting broadband adoption from income and education, identify the top 10 positive and negative outlier counties, and produce a colorblind-safe scatter plot. Tell me the Colab runtime ID and save the executed notebook to notebooks/social_science_analysis.ipynb.",
+          "Use the Colab MCP server (create_runtime -> create_session -> execute_code - do not run locally) to run our analysis on a remote Google Colab runtime: load our county cohort, check missing values, fit an interpretable regression predicting remote-work adoption from income, education, poverty, and gini_index, identify the top 10 positive and negative outlier counties, and produce a colorblind-safe scatter plot. Tell me the Colab runtime ID and save the executed notebook to notebooks/social_science_analysis.ipynb.",
         stretch:
-          "Add an urban/rural interaction with HC3 robust standard errors in statsmodels, and pull 3 broadband-equity citations via the OpenAlex literature skill.",
+          "Add an urban/rural interaction with HC3 robust standard errors in statsmodels, and pull 3 remote-work and regional economic mobility citations via the OpenAlex literature skill.",
         openUnderHood: true,
         underHood: [
           {

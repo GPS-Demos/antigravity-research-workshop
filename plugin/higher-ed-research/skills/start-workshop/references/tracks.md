@@ -10,7 +10,7 @@ Use the matching brief below when creating `tracks/<track>.md` during `/start-wo
 - **Research Question:** *For a well-studied human gene region (`APOE` or `BRCA1`), which observed human genetic variants from public population data are predicted by Google DeepMind's AlphaGenome model to have the strongest impact on gene regulation or RNA splicing?*
 - **BigQuery Dataset:** `bigquery-public-data.human_genome_variants` or `bigquery-public-data.gnomAD`
 - **Official Science Skills:** `alphagenome-single-variant-analysis`, `alphagenome-variant-impact-score`, `clinvar-database`, `ensembl-database` (from `google-deepmind/science-skills`)
-- **Colab Deliverable:** `notebooks/genomics_alphagenome.ipynb` — installs `alphagenome`, loads `ALPHA_GENOME_API_KEY` from Colab Secrets (never hardcoded; falls back to clearly labeled sample output if absent), scores variants, and plots a colorblind-safe comparison chart.
+- **Colab Deliverable:** `notebooks/genomics_alphagenome.ipynb` - installs `alphagenome`, loads `ALPHAGENOME_API_KEY` from Colab Secrets (never hardcoded; falls back to clearly labeled sample output if absent), scores variants, and plots a colorblind-safe comparison chart.
 - **Stretch:** Cross-check top-scoring variants against ClinVar pathogenicity labels.
 
 ---
@@ -18,9 +18,9 @@ Use the matching brief below when creating `tracks/<track>.md` during `/start-wo
 ## Track 2: `social-science.md`
 
 - **Title:** Social Science & Public Policy (US Census ACS + Colab)
-- **Research Question:** *Across US counties, how strongly do broadband internet access, median household income, and bachelor's degree attainment correlate—and which counties are the sharpest positive or negative outliers?*
-- **BigQuery Dataset:** `bigquery-public-data.census_bureau_acs` (latest `county_*_5yr` table)
-- **Official Science Skills (Optional):** `literature-search-openalex` (from `google-deepmind/science-skills`) for 2–3 peer-reviewed digital-divide citations.
+- **Research Question:** *Across US counties, how strongly do remote-work adoption, median household income, and bachelor's degree attainment correlate, and which counties are the sharpest positive or negative outliers?*
+- **BigQuery Dataset:** `bigquery-public-data.census_bureau_acs` (latest `county_*_5yr` table; verified columns: `worked_at_home`, `workers_16_and_over`, `median_income`, `bachelors_degree`, `poverty`, `gini_index`)
+- **Official Science Skills (Optional):** `literature-search-openalex` (from `google-deepmind/science-skills`) for 2-3 peer-reviewed remote-work and economic-mobility citations.
 - **Colab Deliverable:** `notebooks/social_science_analysis.ipynb` — missing-data checks, interpretable OLS regression, top 10 positive/negative residual outlier counties, and a colorblind-safe publication-ready scatter plot.
 - **Stretch:** Add an urban/rural population-tier interaction with `HC3` robust standard errors in `statsmodels` and cite 3 recent OpenAlex papers.
 

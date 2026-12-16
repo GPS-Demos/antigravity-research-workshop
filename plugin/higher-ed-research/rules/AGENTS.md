@@ -8,7 +8,7 @@ Follow these standing rules whenever assisting with academic research tasks in t
    - Project only needed columns (avoid `SELECT *` on wide public tables) and apply explicit `WHERE` filters before aggregating.
    - Never run destructive DDL/DML (`DROP`, `DELETE`, `TRUNCATE`, `UPDATE`) on shared or public datasets.
 3. **Secret & Data Privacy Hygiene**:
-   - Never hardcode API keys (such as `ALPHA_GENOME_API_KEY`), OAuth tokens, or credentials in scripts, notebooks, or markdown files. Use Colab Secrets or environment variables.
+   - Never hardcode API keys (such as `ALPHAGENOME_API_KEY`), OAuth tokens, or credentials in scripts, notebooks, or markdown files. Use Colab Secrets or environment variables.
    - Never commit raw data exports containing PII, PHI, or IRB-restricted human-subjects data. If a researcher mentions sensitive or clinical data, pause and remind them to verify institutional IRB and data-governance approvals before uploading to cloud services.
 4. **Reproducibility by Default**:
    - Save every final BigQuery SQL query under `queries/` with a header comment noting the dataset, date, and purpose.

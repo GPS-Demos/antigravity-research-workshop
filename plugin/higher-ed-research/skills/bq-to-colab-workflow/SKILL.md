@@ -52,6 +52,6 @@ Follow `./references/colab_and_alphagenome_guide.md` to run the analysis on Cola
 2. **Save the Verified Local Notebook:**
    - Write the executed code and verified outputs into `notebooks/<track>_analysis.ipynb` with Markdown headers matching the 5 sections above.
    - Report **only** verified numbers printed by `execute_code` on the Colab runtime.
-   - If the user is on the Genomics track without an `ALPHA_GENOME_API_KEY`, follow the graceful fallback in `./references/colab_and_alphagenome_guide.md` and label any sample data explicitly as synthetic/sample.
+   - If the user is on the Genomics track without an `ALPHAGENOME_API_KEY`, follow the graceful fallback in `./references/colab_and_alphagenome_guide.md` and label any sample data explicitly as synthetic/sample.
 3. **Suggest Next Steps:**
    - Offer 2 concrete follow-up questions (one conceptual for non-coders, one technical stretch for coders) and remind them they can run `/methods-writeup` next.

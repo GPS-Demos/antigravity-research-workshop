@@ -27,7 +27,7 @@ Turn the actual artifacts produced in this session into a transparent, audit-rea
    - **3. Computational & Analytical Pipeline** — SQL aggregation summary, Colab runtime Python libraries, random seed, statistical tests/models (with exact parameters), and specialty model SDKs (e.g., `alphagenome`).
    - **4. Verified Results Summary** — exact observed numbers from executed notebook outputs only.
    - **5. Limitations, Bias & Governance Notes** — missingness, observational vs. causal caveats, and institutional IRB/HIPAA/data-governance considerations if extending to non-public data.
-   - **6. Reproducibility Checklist** — relative paths to `queries/` and `notebooks/`, plus names (never values) of any required secrets (e.g., `ALPHA_GENOME_API_KEY`, `GCP_PROJECT_ID`).
+   - **6. Reproducibility Checklist** - relative paths to `queries/` and `notebooks/`, plus names (never values) of any required secrets (e.g., `ALPHAGENOME_API_KEY`, `GCP_PROJECT_ID`).
 3. **Discipline-Aware Polish:**
    - Genomics: note reference genome build (`GRCh37`/`GRCh38`) and variant notation.
    - Social Science: note geographic unit (county) and ecological-fallacy / observational caveats.
