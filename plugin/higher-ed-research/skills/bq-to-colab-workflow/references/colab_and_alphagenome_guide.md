@@ -32,19 +32,19 @@
 - **Safe API Key Loading (Never Hardcode Keys):**
   ```python
   import os
-  api_key = os.environ.get("ALPHA_GENOME_API_KEY")
+  api_key = os.environ.get("ALPHAGENOME_API_KEY")
   if not api_key:
       try:
           from google.colab import userdata
-          api_key = userdata.get("ALPHA_GENOME_API_KEY")
+          api_key = userdata.get("ALPHAGENOME_API_KEY")
       except Exception:
           api_key = None
   ```
 - **How attendees get a free academic key:**
-  1. Visit `https://www.alphagenomedocs.com/` (free for non-commercial research).
+  1. Visit `https://deepmind.google.com/science/alphagenome/` (free for non-commercial research).
   2. In Google Colab, click the **Key (Secrets)** icon in the left sidebar.
-  3. Add a secret named `ALPHA_GENOME_API_KEY` and enable **Notebook access**.
+  3. Add a secret named `ALPHAGENOME_API_KEY` and enable **Notebook access**.
 - **Graceful Workshop Fallback (No Key Configured):**
-  - If `api_key` is `None`, print clear 3-step instructions for setting `ALPHA_GENOME_API_KEY` in Colab Secrets.
+  - If `api_key` is `None`, print clear 3-step instructions for setting `ALPHAGENOME_API_KEY` in Colab Secrets.
   - Demonstrate the downstream ranking & visualization code using a clearly labeled **`SYNTHETIC WORKSHOP SAMPLE`** DataFrame so the researcher still sees the full plotting pipeline without ever mistaking sample numbers for real AlphaGenome predictions.
 - **Pair with DeepMind `science` plugin:** When the `google-deepmind/science-skills` plugin is installed, defer to its `alphagenome-single-variant-analysis` and `alphagenome-variant-impact-score` skills for exact current SDK method signatures and `clinvar-database` for clinical cross-checks.

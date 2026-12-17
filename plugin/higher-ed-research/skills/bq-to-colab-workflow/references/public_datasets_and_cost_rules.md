@@ -18,8 +18,8 @@
 - **Limit cohort size:** For workshop interactivity, `LIMIT 10` (after filtering to biallelic SNVs where `LENGTH(reference_bases) = 1` and alternate allele length is `1`).
 
 ### Social Science (`bigquery-public-data.census_bureau_acs`)
-- **Multiple vintage tables:** List tables first to pick the latest `county_*_5yr` table rather than hardcoding an old year.
-- **Denominator awareness:** Broadband and bachelor's degree columns are raw counts; verify the exact denominator column (e.g., `households` for broadband, `pop_25_years_over` for bachelor's degree) from `get_table_info` and guard against division by zero with `SAFE_DIVIDE`.
+- **Multiple vintage tables:** List tables first to pick the latest `county_*_5yr` table rather than hardcoding an old year. Note that BigQuery's `county_2020_5yr` mirror omits Census broadband columns; use verified columns such as `worked_at_home`, `workers_16_and_over`, `median_income`, `bachelors_degree`, `poverty`, and `gini_index`.
+- **Denominator awareness:** Remote-work (`worked_at_home`) and bachelor's degree (`bachelors_degree`) columns are raw counts; verify the exact denominator column (e.g., `workers_16_and_over` for remote-work share, `pop_25_years_over` for bachelor's degree share) from `get_table_info` and guard against division by zero with `SAFE_DIVIDE`.
 - **Ecological fallacy caveat:** County-level associations do not imply individual-level causal effects.
 
 ### Climate (`bigquery-public-data.noaa_gsod`)

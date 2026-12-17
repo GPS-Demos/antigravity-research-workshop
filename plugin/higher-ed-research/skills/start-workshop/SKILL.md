@@ -17,7 +17,7 @@ Set up a clean, welcoming research workspace in the user's current folder (or a 
 If the user did not already name a track, ask them to choose one of the four tracks in `./references/tracks.md`:
 
 1. **Genomics & AlphaGenome** — BigQuery `human_genome_variants` / `gnomAD` → Google DeepMind AlphaGenome regulatory & splicing scoring in Colab.
-2. **Social Science** — BigQuery `census_bureau_acs` (US Census ACS) → broadband, income & education inequality regression and county outliers in Colab.
+2. **Social Science** - BigQuery `census_bureau_acs` (US Census ACS) -> remote-work adoption, income, education, poverty & income inequality regression and county outliers in Colab.
 3. **Climate** — BigQuery `noaa_gsod` → 30-year US summer extreme heat anomaly trends in Colab.
 4. **Public Health** — BigQuery `cms_medicare` → state-level healthcare charge vs. payment variation in Colab.
 

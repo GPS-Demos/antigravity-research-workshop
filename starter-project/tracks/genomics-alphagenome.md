@@ -15,7 +15,7 @@
 2. **Extract Candidate Variants (BigQuery MCP):**
    > *"Using BigQuery MCP, inspect the tables in `bigquery-public-data.human_genome_variants` (or `bigquery-public-data.gnomAD`). Extract 10 real SNVs (chromosome, position, reference allele, alternate allele) in the `APOE` or `BRCA1` region, explain the SQL in plain English, and save it to `queries/genomics_variants.sql`."*
 3. **Score Variants with AlphaGenome (Colab MCP + DeepMind Genomics Skill):**
-   > *"Create and run a Colab notebook in `notebooks/genomics_alphagenome.ipynb` that installs `alphagenome`, loads `ALPHA_GENOME_API_KEY` safely from Colab Secrets (never hardcoded), scores our extracted variants for gene expression and splicing impact, and plots a publication-ready comparison chart. If no API key is configured, show the exact setup steps and demonstrate the visualization using a clearly labeled sample output table."*
+   > *"Create and run a Colab notebook in `notebooks/genomics_alphagenome.ipynb` that installs `alphagenome`, loads `ALPHAGENOME_API_KEY` safely from Colab Secrets (never hardcoded), scores our extracted variants for gene expression and splicing impact, and plots a publication-ready comparison chart. If no API key is configured, show the exact setup steps (key at `https://deepmind.google.com/science/alphagenome/`) and demonstrate the visualization using a clearly labeled sample output table."*
 4. **Methods Summary:**
    > *"Use `methods-writeup` to generate `reports/methods_summary.md` documenting our BigQuery variant selection, AlphaGenome SDK scoring workflow, and reproducibility checklist."*
 
