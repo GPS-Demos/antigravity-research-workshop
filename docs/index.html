@@ -41,6 +41,9 @@
     <section class="hero">
       <img class="hero-icon" src="assets/antigravity-icon__full-color.svg" alt="" width="44" height="44" />
       <h1>Welcome to Antigravity!</h1>
+      <p class="hero-lead">
+        Antigravity is Google's agentic science workbench, bringing together an agentic coding harness, the latest Gemini and third-party models, and science-specific tooling to reduce researchers' time to insights. Connect <strong>BigQuery</strong> and <strong>Google Colab</strong> via Model Context Protocol (MCP) tools, then walk through a 4-step workflow - <strong>Plan</strong>, <strong>Query</strong>, <strong>Analyze &amp; Plot</strong>, and <strong>Document &amp; Teach</strong> - you can bring back to your lab.
+      </p>
     </section>
 
     <div class="workspace-grid" id="workspace-grid">
@@ -99,14 +102,14 @@
               <pre><code id="setup-command">agy plugin install https://github.com/GPS-Demos/antigravity-research-workshop/tree/main/plugin/higher-ed-research &amp;&amp; agy plugin install https://github.com/google-deepmind/science-skills</code></pre>
             </div>
             <p class="note">
-              Installs the <strong>Higher-Ed Research Kit</strong> (3 skills + BigQuery &amp; Colab MCPs) plus Google DeepMind's <strong>Science</strong> pack (40 skills, required for Genomics). Prefer fewer skills outside Genomics? Toggle <code>science</code> off anytime in <strong>Customizations &rarr; Plugins</strong> (takes effect live). Start a new conversation after installing, or restart Antigravity if BigQuery/Colab tools don't appear.
+              Installs the <strong>Higher-Ed Research Kit</strong> (MCP servers for live BigQuery &amp; Google Colab, repeatable workflow skills, and standing research rules) plus Google DeepMind's <strong>Science</strong> pack (40 skills, required for Genomics). Prefer fewer skills outside Genomics? Toggle <code>science</code> off anytime in <strong>Customizations &rarr; Plugins</strong> (takes effect live). Start a new conversation after installing, or restart Antigravity if BigQuery/Colab tools don't appear.
             </p>
           </div>
 
           <div class="step-row">
             <span class="label">4. Pick your track &amp; start</span>
             <p class="note">
-              Choose a track on the right (currently <strong id="selected-track-name">Genomics &amp; AlphaGenome</strong>)&mdash;clicking a track updates this command automatically:
+              Choose a track on the right (currently <strong id="selected-track-name">Genomics &amp; AlphaGenome</strong>) - clicking a track updates this command automatically:
             </p>
             <div class="terminal">
               <div class="terminal-bar">
@@ -140,7 +143,7 @@
           <p id="alphagenome-callout" class="callout">
             <strong>AlphaGenome key (Lab 03):</strong> Free academic key at
             <a href="https://deepmind.google.com/science/alphagenome/" target="_blank" rel="noopener noreferrer">deepmind.google.com/science/alphagenome</a>,
-            saved in Colab Secrets as <code>ALPHAGENOME_API_KEY</code> (automatic sample fallback if skipped).
+            saved in Colab Secrets as <code>ALPHAGENOME_API_KEY</code>. Skip it if you don't have a key yet - the notebook walks through setup and runs the chart on a clearly labeled sample table.
           </p>
 
           <div class="lab-tabs" id="lab-tabs" role="tablist" aria-label="Lab steps"></div>

@@ -1,6 +1,6 @@
 # Antigravity Research Workshop (Higher Education)
 
-Hands-on, 90-minute Google Antigravity training for higher-education researchers across disciplines—combining **BigQuery MCP**, **Google Colab MCP**, and official **Google DeepMind Science Skills** (`google-deepmind/science-skills`, including **AlphaGenome**).
+Hands-on, 90-minute **Google Antigravity** workshop for higher-education researchers across disciplines. Antigravity is Google's agentic science workbench, bringing together an agentic coding harness, the latest Gemini and third-party models, and bespoke science-specific tooling to reduce researchers' time to insights. Through **Model Context Protocol (MCP)** tools - an open standard connecting AI assistants to data, tools, and software - you will connect **BigQuery** and **Google Colab** alongside official **Google DeepMind Science Skills** (`google-deepmind/science-skills`, including **AlphaGenome**) and build a repeatable 4-step workflow (**Plan**, **Query**, **Analyze & Plot**, **Document & Teach**) you can bring back to your lab.
 
 ## Quick Start
 
