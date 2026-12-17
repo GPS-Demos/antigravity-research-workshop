@@ -24,19 +24,19 @@ const TRACKS = {
       {
         num: "01",
         short: "Plan",
-        title: "Plan your workflow",
+        title: "Plan your research workflow",
         prompt:
-          "Read tracks/genomics-alphagenome.md. Propose a plain-English 4-step plan to pull 10 real single-nucleotide variants (SNVs) from BigQuery and score their regulatory impact in Colab using AlphaGenome. Don't run anything yet.",
+          "Read tracks/genomics-alphagenome.md and walk me through a plain-English 4-step plan to pull 10 real SNVs from BigQuery and score their regulatory impact in Colab with AlphaGenome. Don't run anything yet.",
         stretch:
           "Ask Antigravity to list the active skills, MCP tools, and standing rules in your workspace (including AlphaGenome, ClinVar, and Ensembl from the DeepMind Science plugin) and explain what higher-ed-research enforces.",
         underHood: [
           {
             label: "What's running",
-            text: "Antigravity reads tracks/genomics-alphagenome.md and synthesizes a plain-English analysis plan without executing queries or code yet."
+            text: "Antigravity reads tracks/genomics-alphagenome.md and drafts a plain-English 4-step study plan before running any queries or code."
           },
           {
-            label: "Plugin vs. base Antigravity",
-            text: "Base Gemini drafts the plan; our higher-ed-research standing rules (rules/AGENTS.md) enforce plain-English explanations, no guessed column names, and no hardcoded API keys."
+            label: "Base Gemini vs. Workshop Kit",
+            text: "Base Gemini drafts the plan; the Higher-Ed Research Kit standing rules (rules/AGENTS.md) enforce plain-English explanations, verified schemas, and no hardcoded API keys."
           },
           {
             label: "Watch for",
@@ -46,72 +46,72 @@ const TRACKS = {
       },
       {
         num: "02",
-        short: "BigQuery MCP",
-        title: "Extract variants with BigQuery MCP",
+        short: "Query",
+        title: "Inspect live schemas & query BigQuery",
         prompt:
-          "Using /bq-to-colab-workflow and BigQuery MCP, inspect the tables in bigquery-public-data.human_genome_variants (or bigquery-public-data.gnomAD). Extract 10 real SNVs (chromosome, position, ref, alt) in the APOE or BRCA1 region. Explain the SQL in plain English and save it to queries/genomics_variants.sql.",
+          "Use /bq-to-colab-workflow to check the tables in bigquery-public-data.human_genome_variants (or gnomAD) and pull 10 real SNVs in the APOE or BRCA1 region with chromosome, position, ref, and alt. Explain the SQL in plain English and save it to queries/genomics_variants.sql.",
         stretch:
           "Filter to MAF < 0.05 and add a summary count of transitions vs. transversions.",
         openUnderHood: true,
         underHood: [
           {
             label: "What's running",
-            text: "Antigravity calls BigQuery MCP live (list_table_ids -> get_table_info -> execute_sql_readonly) to verify real column names and reference genome build before querying."
+            text: "BigQuery MCP runs live (list_table_ids -> get_table_info -> execute_sql_readonly) to verify real column names and reference genome build before querying."
           },
           {
-            label: "Plugin vs. base Antigravity",
-            text: "Base Gemini writes Standard SQL; /bq-to-colab-workflow forbids SELECT *, enforces read-only queries, and adds genomics guardrails (chromosome/position filtering and GRCh37 vs. GRCh38 checks)."
+            label: "Base Gemini vs. Workshop Kit",
+            text: "Base Gemini writes Standard SQL; /bq-to-colab-workflow forbids SELECT *, keeps queries read-only, and adds genomics guardrails (chromosome/position filtering and GRCh37 vs. GRCh38 checks)."
           },
           {
             label: "Watch for",
-            text: "Exact variant rows printed from BigQuery and a reproducible SQL file saved at queries/genomics_variants.sql with a provenance header."
+            text: "Exact variant rows printed from BigQuery and a documented SQL file saved at queries/genomics_variants.sql with a provenance header."
           }
         ]
       },
       {
         num: "03",
-        short: "Colab + AlphaGenome",
-        title: "Score variants in Colab MCP + AlphaGenome",
+        short: "Analyze & Plot",
+        title: "Analyze & plot in Google Colab",
         prompt:
-          "Use the Colab MCP server (create_runtime -> create_session -> execute_code - do not run locally) to run Python on a remote Google Colab runtime: install alphagenome, load ALPHAGENOME_API_KEY safely from Colab Secrets or env (never hardcoded), score our extracted variants for gene expression and splicing impact, and plot a colorblind-safe comparison chart. Tell me the Colab runtime ID, save the executed notebook to notebooks/genomics_alphagenome.ipynb, and if no API key is configured, show the exact setup steps with a clearly labeled sample output table.",
+          "Now let's analyze the variants from queries/genomics_variants.sql in a Colab notebook and save it to notebooks/genomics_alphagenome.ipynb. Check the data quality, score the variants for gene expression and splicing impact with AlphaGenome, and plot a clear comparison chart (save the figure to reports/genomics_figure.png). If I don't have an AlphaGenome API key set yet, show me how to add it and run the chart on a labeled sample table so I can still see the full flow.",
         stretch:
-          "Cross-check the top-scoring variants against ClinVar using the installed DeepMind Science skill.",
+          "Cross-check our top-scoring variants against ClinVar using the ClinVar science skill.",
         openUnderHood: true,
         underHood: [
           {
             label: "What's running",
-            text: "Colab MCP provisions a remote cloud VM (create_runtime), starts a Jupyter kernel (create_session), installs alphagenome, executes Python cells remotely, and saves the executed notebook."
+            text: "Google Colab MCP provisions a managed cloud runtime (create_runtime -> create_session -> execute_code), installs alphagenome, executes Python cells remotely, and saves the executed notebook and figure."
           },
           {
-            label: "Plugin vs. base Antigravity",
-            text: "Our plugin forces remote cloud execution instead of local Python, enforces Okabe-Ito colorblind-safe plotting defaults, and pairs with DeepMind's AlphaGenome science skill for current SDK usage."
+            label: "Base Gemini vs. Workshop Kit",
+            text: "/bq-to-colab-workflow runs the notebook on Google Colab (never local Python), pins random seeds, applies colorblind-safe Okabe-Ito charts, and pairs with DeepMind's AlphaGenome skill for current SDK usage."
           },
           {
             label: "Watch for",
-            text: "A reported Colab runtime ID, executed variant scores (or clearly labeled sample fallback if no key is set), and notebooks/genomics_alphagenome.ipynb."
+            text: "A reported Colab runtime ID, executed variant scores (or a clearly labeled sample table if no key is set), notebooks/genomics_alphagenome.ipynb, and reports/genomics_figure.png."
           }
         ]
       },
       {
         num: "04",
-        short: "Methods & Skill",
-        title: "Generate Methods & add a custom lab skill",
+        short: "Document & Teach",
+        title: "Draft Methods & teach your own lab skill",
         prompt:
-          "Run /methods-writeup to create reports/methods_summary.md from our saved SQL and notebook. Then create a custom skill at .agents/skills/my-lab-standards/SKILL.md that enforces Nature-style figure captions, HGVS variant notation, and never hardcoding API keys.",
+          "Use /methods-writeup to draft reports/methods_summary.md from our SQL and notebook. Then create a custom skill at .agents/skills/my-lab-standards/SKILL.md that enforces Nature-style figure captions, HGVS variant notation with genome build, and never hardcoding API keys.",
         stretch:
-          "Test your new skill by reformatting one figure caption from your Colab notebook.",
+          "Use /my-lab-standards to write a Nature-style figure caption for the main chart in our Genomics notebook.",
         underHood: [
           {
             label: "What's running",
-            text: "Antigravity reads your saved SQL and executed notebook to compile a transparent Methods section, then writes a reusable SKILL.md tailored to your lab."
+            text: "Antigravity reads your saved SQL and executed Colab notebook to draft a transparent Methods summary, then saves a reusable SKILL.md tailored to your lab."
           },
           {
-            label: "Plugin vs. base Antigravity",
-            text: "/methods-writeup supplies the 6-part academic provenance structure (dataset, filters, environment, limitations, checklist); authoring .agents/skills/ shows how any lab can encode its own standards."
+            label: "Base Gemini vs. Workshop Kit",
+            text: "/methods-writeup enforces a 6-part provenance structure grounded strictly in executed outputs; authoring .agents/skills/my-lab-standards/SKILL.md encodes your own lab standards for future threads."
           },
           {
             label: "Watch for",
-            text: "reports/methods_summary.md grounded strictly in verified outputs, plus your new skill at .agents/skills/my-lab-standards/SKILL.md."
+            text: "reports/methods_summary.md grounded strictly in verified outputs, plus your reusable skill at .agents/skills/my-lab-standards/SKILL.md."
           }
         ]
       }
@@ -126,34 +126,34 @@ const TRACKS = {
       {
         num: "01",
         short: "Plan",
-        title: "Plan your workflow",
+        title: "Plan your research workflow",
         prompt:
-          "Read tracks/social-science.md. Propose a plain-English 4-step plan to analyze US county remote-work adoption, income, education, poverty, and income inequality using BigQuery MCP and Colab MCP. Don't run anything yet.",
+          "Read tracks/social-science.md and walk me through a plain-English 4-step plan to analyze US county remote-work rates, income, education, and poverty using BigQuery and Colab. Don't run anything yet.",
         stretch:
           "Ask Antigravity to list the active skills, MCP tools, and standing rules in your workspace, and list 3 ecological-fallacy caveats for county-level Census ACS data.",
         underHood: [
           {
             label: "What's running",
-            text: "Antigravity reads tracks/social-science.md and outlines a 4-step analysis plan before running any database queries or Python."
+            text: "Antigravity reads tracks/social-science.md and drafts a plain-English 4-step study plan before running any database queries or Python."
           },
           {
-            label: "Plugin vs. base Antigravity",
-            text: "Base Gemini frames the quantitative design; our higher-ed-research rules enforce plain-English explanations, verified Census denominators, and non-causal ecological-fallacy caveats."
+            label: "Base Gemini vs. Workshop Kit",
+            text: "Base Gemini frames the quantitative design; the Higher-Ed Research Kit standing rules enforce plain-English explanations, verified Census denominators, and non-causal ecological-fallacy caveats."
           },
           {
             label: "Watch for",
-            text: "A clear plan detailing how county remote-work (worked_at_home / workers_16_and_over) and education shares will be computed from Census ACS counts."
+            text: "A clear 4-step plan explaining how county remote-work (worked_at_home / workers_16_and_over) and education shares will be computed from Census ACS counts."
           }
         ]
       },
       {
         num: "02",
-        short: "BigQuery MCP",
-        title: "Extract county data with BigQuery MCP",
+        short: "Query",
+        title: "Inspect live schemas & query BigQuery",
         prompt:
-          "Using /bq-to-colab-workflow and BigQuery MCP, list the county-level tables in bigquery-public-data.census_bureau_acs and inspect the latest table's schema. Extract county geo_id, total population, median_income, bachelor's degree percentage (from bachelors_degree), remote-work percentage (worked_at_home / workers_16_and_over), poverty, and gini_index. Explain the SQL in plain English and save it to queries/social_science_acs.sql.",
+          "Use /bq-to-colab-workflow to check the latest county table in bigquery-public-data.census_bureau_acs and pull county geo_id, total population, median household income, bachelor's degree rate, remote-work rate, and poverty rate. Explain the SQL in plain English and save it to queries/social_science_acs.sql.",
         stretch:
-          "Stratify counties into population tiers (rural < 50k, midsize, urban > 250k) inside a SQL CTE.",
+          "Group counties into population tiers (rural < 50k, midsize, urban > 250k) inside a SQL CTE.",
         openUnderHood: true,
         underHood: [
           {
@@ -161,8 +161,8 @@ const TRACKS = {
             text: "BigQuery MCP lists available ACS vintage tables (list_table_ids), checks exact column names (get_table_info), and executes read-only SQL (execute_sql_readonly)."
           },
           {
-            label: "Plugin vs. base Antigravity",
-            text: "Base Gemini generates the SQL; /bq-to-colab-workflow prevents guessing old table names, enforces SAFE_DIVIDE with verified denominator columns, and saves reproducible SQL."
+            label: "Base Gemini vs. Workshop Kit",
+            text: "Base Gemini generates the SQL; /bq-to-colab-workflow prevents guessing missing columns, enforces SAFE_DIVIDE with verified denominator columns, and saves documented SQL."
           },
           {
             label: "Watch for",
@@ -172,48 +172,48 @@ const TRACKS = {
       },
       {
         num: "03",
-        short: "Colab MCP",
-        title: "Model & plot in Colab MCP",
+        short: "Analyze & Plot",
+        title: "Analyze & plot in Google Colab",
         prompt:
-          "Use the Colab MCP server (create_runtime -> create_session -> execute_code - do not run locally) to run our analysis on a remote Google Colab runtime: load our county cohort, check missing values, fit an interpretable regression predicting remote-work adoption from income, education, poverty, and gini_index, identify the top 10 positive and negative outlier counties, and produce a colorblind-safe scatter plot. Tell me the Colab runtime ID and save the executed notebook to notebooks/social_science_analysis.ipynb.",
+          "Now let's analyze our county data from queries/social_science_acs.sql in a Colab notebook and save it to notebooks/social_science_analysis.ipynb. Check for missing values, run a simple regression predicting remote-work rates from income and education, flag the top 10 positive and negative outlier counties, and plot a scatter chart saved to reports/social_science_figure.png.",
         stretch:
-          "Add an urban/rural interaction with HC3 robust standard errors in statsmodels, and pull 3 remote-work and regional economic mobility citations via the OpenAlex literature skill.",
+          "Add an urban vs. rural interaction with robust standard errors, and pull 3 recent papers on remote work and regional inequality from OpenAlex.",
         openUnderHood: true,
         underHood: [
           {
             label: "What's running",
-            text: "Colab MCP spins up a managed cloud runtime (create_runtime), opens a kernel (create_session), runs missingness checks, OLS regression, outlier ranking, and chart rendering remotely."
+            text: "Google Colab MCP spins up a managed cloud runtime (create_runtime -> create_session -> execute_code), runs missingness checks, OLS regression, outlier ranking, and chart rendering remotely."
           },
           {
-            label: "Plugin vs. base Antigravity",
-            text: "Our plugin mandates remote Colab execution, pinned random seeds, data-quality checks before modeling, Okabe-Ito colorblind-safe palettes, and reporting only executed numbers."
+            label: "Base Gemini vs. Workshop Kit",
+            text: "/bq-to-colab-workflow runs the notebook on Google Colab, pins random seeds, enforces data-quality checks before modeling, applies Okabe-Ito colorblind-safe palettes, and reports only executed numbers."
           },
           {
             label: "Watch for",
-            text: "Your Colab runtime ID, verified regression R² and coefficients, top outlier counties, and notebooks/social_science_analysis.ipynb."
+            text: "Your Colab runtime ID, verified regression R² and coefficients, top outlier counties, notebooks/social_science_analysis.ipynb, and reports/social_science_figure.png."
           }
         ]
       },
       {
         num: "04",
-        short: "Methods & Skill",
-        title: "Generate Methods & add a custom lab skill",
+        short: "Document & Teach",
+        title: "Draft Methods & teach your own lab skill",
         prompt:
-          "Run /methods-writeup to create reports/methods_summary.md including observational (non-causal) caveats. Then create a custom skill at .agents/skills/my-lab-standards/SKILL.md that formats regression tables in APA 7th edition style and checks IRB approval before using non-public survey data.",
+          "Use /methods-writeup to draft reports/methods_summary.md from our SQL and notebook, including non-causal and ecological-fallacy caveats. Then create a custom skill at .agents/skills/my-lab-standards/SKILL.md that formats regression tables in APA 7th edition style and checks for IRB approval before using non-public survey data.",
         stretch:
-          "Convert your regression summary into an APA 7th edition markdown table using your new skill.",
+          "Use /my-lab-standards to format our OLS regression summary from notebooks/social_science_analysis.ipynb as an APA 7th edition Markdown table.",
         underHood: [
           {
             label: "What's running",
-            text: "Antigravity audits your saved SQL and executed Colab outputs to draft a methods summary, then creates a workspace-level skill encoding your lab's standards."
+            text: "Antigravity audits your saved SQL and executed Colab outputs to draft a Methods summary, then saves a workspace-level skill encoding your lab's standards."
           },
           {
-            label: "Plugin vs. base Antigravity",
-            text: "/methods-writeup structures provenance, assumptions, and non-causal caveats; writing .agents/skills/my-lab-standards/SKILL.md shows how to add APA and IRB guardrails of your own."
+            label: "Base Gemini vs. Workshop Kit",
+            text: "/methods-writeup structures provenance, assumptions, and non-causal caveats; writing .agents/skills/my-lab-standards/SKILL.md adds reusable APA and IRB guardrails of your own."
           },
           {
             label: "Watch for",
-            text: "reports/methods_summary.md and your new reusable skill in .agents/skills/my-lab-standards/SKILL.md."
+            text: "reports/methods_summary.md and your new reusable skill at .agents/skills/my-lab-standards/SKILL.md."
           }
         ]
       }
@@ -228,34 +228,34 @@ const TRACKS = {
       {
         num: "01",
         short: "Plan",
-        title: "Plan your workflow",
+        title: "Plan your research workflow",
         prompt:
-          "Read tracks/climate-science.md. Propose a plain-English 4-step plan to analyze 30-year US summer heat trends using BigQuery MCP and Colab MCP. Don't run anything yet.",
+          "Read tracks/climate-science.md and walk me through a plain-English 4-step plan to analyze 30-year US summer heat trends using BigQuery and Colab. Don't run anything yet.",
         stretch:
-          "Ask Antigravity to list the active skills, MCP tools, and standing rules in your workspace—and explain which data-cleaning traps (like station changes or sentinel 9999.9 values) higher-ed-research guards against.",
+          "Ask Antigravity to list the active skills, MCP tools, and standing rules in your workspace - and explain which data-cleaning traps (like station changes or sentinel 9999.9 values) higher-ed-research guards against.",
         underHood: [
           {
             label: "What's running",
-            text: "Antigravity reads tracks/climate-science.md and proposes a 4-step climate analysis plan without running queries yet."
+            text: "Antigravity reads tracks/climate-science.md and proposes a plain-English 4-step climate analysis plan without running queries yet."
           },
           {
-            label: "Plugin vs. base Antigravity",
-            text: "Base Gemini plans the time-series workflow; our higher-ed-research plugin injects domain-specific NOAA GSOD knowledge (like 9999.9 sentinel filtering and Fahrenheit unit checks)."
+            label: "Base Gemini vs. Workshop Kit",
+            text: "Base Gemini plans the time-series workflow; the Higher-Ed Research Kit adds NOAA GSOD domain guardrails like 9999.9 missing-value filtering and Fahrenheit/Celsius unit checks."
           },
           {
             label: "Watch for",
-            text: "Explicit mention of US station joins, June–August summer filtering, sentinel 9999.9 exclusion, and the 1995–2004 baseline."
+            text: "Explicit mention of US station joins, June-August summer filtering, 9999.9 missing-value exclusion, and the 1995-2004 baseline."
           }
         ]
       },
       {
         num: "02",
-        short: "BigQuery MCP",
-        title: "Aggregate station data with BigQuery MCP",
+        short: "Query",
+        title: "Inspect live schemas & query BigQuery",
         prompt:
-          "Using /bq-to-colab-workflow and BigQuery MCP, inspect bigquery-public-data.noaa_gsod tables and stations metadata. Filter to US stations over the last 30 years, exclude NOAA sentinel missing values (9999.9), and aggregate summer (June–August) mean and max temperatures by state and year. Explain the SQL in plain English and save it to queries/climate_noaa_summer.sql.",
+          "Use /bq-to-colab-workflow to check bigquery-public-data.noaa_gsod and its stations table. Pull US stations over the last 30 years, filter out the 9999.9 missing-value codes, and calculate summer (June-August) average and max temperatures by state and year. Explain the SQL in plain English and save it to queries/climate_noaa_summer.sql.",
         stretch:
-          "Require each station to have at least 25 years of complete summer coverage to avoid station-composition bias.",
+          "Require each station to have at least 25 years of complete summer coverage to avoid station-turnover bias.",
         openUnderHood: true,
         underHood: [
           {
@@ -263,55 +263,55 @@ const TRACKS = {
             text: "BigQuery MCP inspects live noaa_gsod tables and station metadata (list_table_ids -> get_table_info), then scans 30 years of daily weather observations via execute_sql_readonly."
           },
           {
-            label: "Plugin vs. base Antigravity",
-            text: "Base Gemini builds the wildcard SQL join; /bq-to-colab-workflow prevents SELECT *, enforces _TABLE_SUFFIX bounds and sentinel temp < 9000 checks so averages don't silently blow up."
+            label: "Base Gemini vs. Workshop Kit",
+            text: "Base Gemini builds the wildcard SQL join; /bq-to-colab-workflow prevents SELECT *, bounds _TABLE_SUFFIX, and enforces temp < 9000 checks so averages don't silently blow up."
           },
           {
             label: "Watch for",
-            text: "State-by-year summer temperature aggregates (with 9999.9 sentinels excluded) and queries/climate_noaa_summer.sql."
+            text: "State-by-year summer temperature aggregates (with 9999.9 missing-value codes excluded) and queries/climate_noaa_summer.sql."
           }
         ]
       },
       {
         num: "03",
-        short: "Colab MCP",
-        title: "Model trends & plot in Colab MCP",
+        short: "Analyze & Plot",
+        title: "Analyze & plot in Google Colab",
         prompt:
-          "Use the Colab MCP server (create_runtime -> create_session -> execute_code — do not run locally) to run our trend analysis on a remote Google Colab runtime: compute 30-year warming slopes per region relative to a 1995–2004 baseline, run statistical significance checks, and create a colorblind-safe regional temperature anomaly chart with units and source caption. Tell me the Colab runtime ID and save the executed notebook to notebooks/climate_trends.ipynb.",
+          "Now let's analyze our summer data from queries/climate_noaa_summer.sql in a Colab notebook and save it to notebooks/climate_trends.ipynb. Compute 30-year warming slopes by region against a 1995-2004 baseline, check statistical significance, and plot the regional temperature trends (save the chart to reports/climate_figure.png).",
         stretch:
-          "Compute the 95th-percentile extreme heat day count per decade and test whether extremes are rising faster than the mean.",
+          "Count 95th-percentile extreme heat days per decade and test whether extremes are rising faster than the average.",
         openUnderHood: true,
         underHood: [
           {
             label: "What's running",
-            text: "Colab MCP provisions a remote cloud runtime (create_runtime), opens a kernel (create_session), computes regional warming slopes with confidence intervals, and renders a high-DPI figure."
+            text: "Google Colab MCP provisions a managed cloud runtime (create_runtime -> create_session -> execute_code), computes regional warming slopes with confidence intervals, and renders a high-DPI chart."
           },
           {
-            label: "Plugin vs. base Antigravity",
-            text: "Our plugin enforces remote cloud execution, Okabe-Ito colorblind-safe styling, explicit temperature units, source captions, and reporting only numbers printed by the Colab kernel."
+            label: "Base Gemini vs. Workshop Kit",
+            text: "/bq-to-colab-workflow runs the notebook on Google Colab, enforces Okabe-Ito colorblind-safe styling, explicit temperature units, source captions, and reporting only numbers printed by the Colab kernel."
           },
           {
             label: "Watch for",
-            text: "Your Colab runtime ID, decadal warming slopes with p-values/error bars, and notebooks/climate_trends.ipynb."
+            text: "Your Colab runtime ID, decadal warming slopes with p-values/error bars, notebooks/climate_trends.ipynb, and reports/climate_figure.png."
           }
         ]
       },
       {
         num: "04",
-        short: "Methods & Skill",
-        title: "Generate Methods & add a custom lab skill",
+        short: "Document & Teach",
+        title: "Draft Methods & teach your own lab skill",
         prompt:
-          "Run /methods-writeup to generate reports/methods_summary.md. Then create a custom skill at .agents/skills/my-lab-standards/SKILL.md that always converts temperatures to Celsius, checks for sentinel missing values, and uses colorblind-safe diverging colormaps.",
+          "Use /methods-writeup to draft reports/methods_summary.md from our SQL and notebook. Then create a custom skill at .agents/skills/my-lab-standards/SKILL.md that always reports temperatures in Celsius, checks for missing-value codes, and uses colorblind-safe colormaps.",
         stretch:
-          "Audit your notebook against your new lab skill.",
+          "Use /my-lab-standards to audit notebooks/climate_trends.ipynb against our Celsius, missing-value, and colorblind-colormap checklist.",
         underHood: [
           {
             label: "What's running",
             text: "Antigravity synthesizes your saved SQL and executed Colab notebook into a reproducible Methods summary and creates a custom skill file for your lab."
           },
           {
-            label: "Plugin vs. base Antigravity",
-            text: "/methods-writeup structures provenance, baseline windows, and station-coverage limitations; creating .agents/skills/my-lab-standards/SKILL.md lets you encode your own lab conventions."
+            label: "Base Gemini vs. Workshop Kit",
+            text: "/methods-writeup structures provenance, baseline windows, and station-coverage limitations; creating .agents/skills/my-lab-standards/SKILL.md encodes your own lab conventions."
           },
           {
             label: "Watch for",
@@ -330,19 +330,19 @@ const TRACKS = {
       {
         num: "01",
         short: "Plan",
-        title: "Plan your workflow",
+        title: "Plan your research workflow",
         prompt:
-          "Read tracks/public-health.md. Propose a plain-English 4-step plan to analyze state-level healthcare charge and payment variation using BigQuery MCP and Colab MCP. Don't run anything yet.",
+          "Read tracks/public-health.md and walk me through a plain-English 4-step plan to compare state-level Medicare hospital charges and actual payments using BigQuery and Colab. Don't run anything yet.",
         stretch:
-          "Ask Antigravity to list the active skills, MCP tools, and standing rules in your workspace—and explain what extra governance checks apply when switching from public CMS data to institutional EHR data.",
+          "Ask Antigravity to list the active skills, MCP tools, and standing rules in your workspace - and explain what extra governance checks apply when switching from public CMS data to institutional EHR data.",
         underHood: [
           {
             label: "What's running",
-            text: "Antigravity reads tracks/public-health.md and proposes a 4-step health-services analysis plan before touching BigQuery or Colab."
+            text: "Antigravity reads tracks/public-health.md and drafts a plain-English 4-step health-services analysis plan before touching BigQuery or Colab."
           },
           {
-            label: "Plugin vs. base Antigravity",
-            text: "Base Gemini designs the comparison; our higher-ed-research plugin enforces distinguishing chargemaster charges from actual Medicare payments and adds IRB/HIPAA reminders for clinical data."
+            label: "Base Gemini vs. Workshop Kit",
+            text: "Base Gemini designs the comparison; the Higher-Ed Research Kit rules enforce separating hospital list charges from actual Medicare payments and add IRB/HIPAA reminders for clinical data."
           },
           {
             label: "Watch for",
@@ -352,10 +352,10 @@ const TRACKS = {
       },
       {
         num: "02",
-        short: "BigQuery MCP",
-        title: "Extract CMS cohort with BigQuery MCP",
+        short: "Query",
+        title: "Inspect live schemas & query BigQuery",
         prompt:
-          "Using /bq-to-colab-workflow and BigQuery MCP, inspect the tables in bigquery-public-data.cms_medicare. Extract state-level total discharges, average covered charges, and average total Medicare payments for the top 5 most common DRG procedures. Explain the SQL in plain English and save it to queries/public_health_cms.sql.",
+          "Use /bq-to-colab-workflow to check bigquery-public-data.cms_medicare and pull state-level discharges, average hospital charges, and average Medicare payments for the 5 most common DRG procedures. Explain the SQL in plain English and save it to queries/public_health_cms.sql.",
         stretch:
           "Join state-level results with bigquery-public-data.census_bureau_acs median household income.",
         openUnderHood: true,
@@ -365,8 +365,8 @@ const TRACKS = {
             text: "BigQuery MCP discovers live CMS tables (list_table_ids -> get_table_info) and runs a read-only aggregation (execute_sql_readonly) for the top 5 inpatient DRGs."
           },
           {
-            label: "Plugin vs. base Antigravity",
-            text: "Base Gemini writes the aggregation SQL; /bq-to-colab-workflow verifies exact column names, avoids SELECT *, keeps queries read-only, and persists documented SQL."
+            label: "Base Gemini vs. Workshop Kit",
+            text: "Base Gemini writes the aggregation SQL; /bq-to-colab-workflow verifies exact column names, avoids SELECT *, keeps queries read-only, and saves documented SQL."
           },
           {
             label: "Watch for",
@@ -376,44 +376,44 @@ const TRACKS = {
       },
       {
         num: "03",
-        short: "Colab MCP",
-        title: "Compare regions & plot in Colab MCP",
+        short: "Analyze & Plot",
+        title: "Analyze & plot in Google Colab",
         prompt:
-          "Use the Colab MCP server (create_runtime -> create_session -> execute_code — do not run locally) to run our analysis on a remote Google Colab runtime: compute the charge-to-payment ratio by state, compare US Census regions statistically, and produce a colorblind-safe dot plot or boxplot with clear dollar units and source notes. Tell me the Colab runtime ID and save the executed notebook to notebooks/public_health_analysis.ipynb.",
+          "Now let's analyze our Medicare data from queries/public_health_cms.sql in a Colab notebook and save it to notebooks/public_health_analysis.ipynb. Calculate the charge-to-payment ratio by state, compare US Census regions, and plot the spread in charges vs. actual payments (save the chart to reports/public_health_figure.png).",
         stretch:
-          "Use the PubMed or OpenAlex skill to pull 3 peer-reviewed references on US geographic healthcare cost variation.",
+          "Pull 3 peer-reviewed papers on US geographic healthcare cost variation using PubMed or OpenAlex.",
         openUnderHood: true,
         underHood: [
           {
             label: "What's running",
-            text: "Colab MCP provisions a managed cloud runtime (create_runtime), opens a Jupyter session (create_session), runs regional statistical tests, and renders a publication-ready plot."
+            text: "Google Colab MCP provisions a managed cloud runtime (create_runtime -> create_session -> execute_code), runs regional statistical tests, and renders a high-DPI plot."
           },
           {
-            label: "Plugin vs. base Antigravity",
-            text: "Our plugin mandates remote Colab execution, data-quality checks, Okabe-Ito colorblind-safe styling with dollar units, and strict no-fabricated-statistics verification."
+            label: "Base Gemini vs. Workshop Kit",
+            text: "/bq-to-colab-workflow runs the notebook on Google Colab, enforces data-quality checks, Okabe-Ito colorblind-safe styling with dollar units, and reporting only executed numbers."
           },
           {
             label: "Watch for",
-            text: "Your Colab runtime ID, verified regional comparison statistics, and notebooks/public_health_analysis.ipynb."
+            text: "Your Colab runtime ID, verified regional comparison statistics, notebooks/public_health_analysis.ipynb, and reports/public_health_figure.png."
           }
         ]
       },
       {
         num: "04",
-        short: "Methods & Skill",
-        title: "Generate Methods & add a custom lab skill",
+        short: "Document & Teach",
+        title: "Draft Methods & teach your own lab skill",
         prompt:
-          "Run /methods-writeup to generate reports/methods_summary.md. Then create a custom skill at .agents/skills/my-lab-standards/SKILL.md that enforces STROBE observational reporting checklists and pauses to verify HIPAA/IRB compliance whenever clinical datasets are mentioned.",
+          "Use /methods-writeup to draft reports/methods_summary.md from our SQL and notebook. Then create a custom skill at .agents/skills/my-lab-standards/SKILL.md that enforces STROBE reporting checklists and pauses to check HIPAA and IRB compliance whenever clinical data comes up.",
         stretch:
-          "Review reports/methods_summary.md against a STROBE checklist using your new skill.",
+          "Use /my-lab-standards to review reports/methods_summary.md against a STROBE reporting checklist and flag any gaps before submission.",
         underHood: [
           {
             label: "What's running",
-            text: "Antigravity reads your saved SQL and executed notebook to generate a reproducible Methods section, then writes a reusable lab standards skill."
+            text: "Antigravity reads your saved SQL and executed Colab notebook to draft a reproducible Methods summary, then saves a reusable lab standards skill."
           },
           {
-            label: "Plugin vs. base Antigravity",
-            text: "/methods-writeup enforces provenance and limitations formatting; creating .agents/skills/my-lab-standards/SKILL.md demonstrates how to embed STROBE and IRB/HIPAA checks permanently."
+            label: "Base Gemini vs. Workshop Kit",
+            text: "/methods-writeup enforces provenance and limitations formatting; creating .agents/skills/my-lab-standards/SKILL.md embeds STROBE and IRB/HIPAA checks for future threads."
           },
           {
             label: "Watch for",
@@ -597,7 +597,7 @@ function renderLabs() {
     }
 
     const summary = document.createElement("summary");
-    summary.textContent = "While it runs — what's happening under the hood";
+    summary.textContent = "While it runs, watch for what's happening under the hood";
     details.appendChild(summary);
 
     const list = document.createElement("ul");
